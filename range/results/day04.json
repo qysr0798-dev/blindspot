@@ -1,0 +1,148 @@
+{
+  "day": 4,
+  "labs": [
+    {
+      "technique": "T1053.003",
+      "split": "train",
+      "id": 7,
+      "lab": "D4 T1053.003 Scheduled task: cron (train)",
+      "day": 4,
+      "techniques": [
+        "T1053.003"
+      ],
+      "malicious": 2,
+      "detected": 1,
+      "detection_pct": 50.0,
+      "benign": 22,
+      "false_positives": 2,
+      "fp_by_rule": {
+        "System Information Discovery": 1,
+        "Curl Usage on Linux": 1
+      },
+      "caught_by": [
+        "Scheduled Cron Task/Job - Linux"
+      ],
+      "missed": [
+        {
+          "Computer": "core-mme-02",
+          "User": "root",
+          "Image": "/usr/bin/crontab",
+          "CommandLine": "crontab -",
+          "ParentImage": "/usr/bin/bash"
+        }
+      ],
+      "solved_at": 1796576889.5547123,
+      "first": {
+        "detection_pct": 50.0,
+        "false_positives": 2,
+        "at": 1796576889.5547123
+      }
+    },
+    {
+      "technique": "T1053.003",
+      "split": "test",
+      "id": 8,
+      "lab": "D4 T1053.003 Scheduled task: cron (test)",
+      "day": 4,
+      "techniques": [
+        "T1053.003"
+      ],
+      "malicious": 2,
+      "detected": 1,
+      "detection_pct": 50.0,
+      "benign": 22,
+      "false_positives": 2,
+      "fp_by_rule": {
+        "System Information Discovery": 1,
+        "Curl Usage on Linux": 1
+      },
+      "caught_by": [
+        "Scheduled Cron Task/Job - Linux"
+      ],
+      "missed": [
+        {
+          "Computer": "core-mme-02",
+          "User": "root",
+          "Image": "/usr/bin/cp",
+          "CommandLine": "cp /tmp/c2 /etc/cron.d/sysupdate",
+          "ParentImage": "/usr/bin/bash"
+        }
+      ],
+      "solved_at": 1796576889.5791483,
+      "first": {
+        "detection_pct": 50.0,
+        "false_positives": 2,
+        "at": 1796576889.5791483
+      }
+    }
+  ],
+  "alerts": 4,
+  "fixes_proposed": [
+    {
+      "rule": "Scheduled Cron Task/Job - Linux",
+      "proposed": false,
+      "changes": [],
+      "before": 78.5,
+      "after": 78.5
+    }
+  ],
+  "approved": 0,
+  "blind": [],
+  "progress": {
+    "solved": 8,
+    "days": [
+      {
+        "day": 1,
+        "labs": 2,
+        "train_events": 6,
+        "train_first_pct": 50.0,
+        "train_now_pct": 50.0,
+        "test_events": 3,
+        "test_first_pct": 66.7,
+        "test_now_pct": 66.7
+      },
+      {
+        "day": 2,
+        "labs": 2,
+        "train_events": 3,
+        "train_first_pct": 66.7,
+        "train_now_pct": 66.7,
+        "test_events": 3,
+        "test_first_pct": 100.0,
+        "test_now_pct": 100.0
+      },
+      {
+        "day": 3,
+        "labs": 2,
+        "train_events": 3,
+        "train_first_pct": 66.7,
+        "train_now_pct": 100.0,
+        "test_events": 3,
+        "test_first_pct": 33.3,
+        "test_now_pct": 66.7
+      },
+      {
+        "day": 4,
+        "labs": 2,
+        "train_events": 2,
+        "train_first_pct": 50.0,
+        "train_now_pct": 50.0,
+        "test_events": 2,
+        "test_first_pct": 50.0,
+        "test_now_pct": 50.0
+      }
+    ],
+    "overall": {
+      "train": {
+        "events": 14,
+        "detected": 9,
+        "pct": 64.3
+      },
+      "test": {
+        "events": 11,
+        "detected": 8,
+        "pct": 72.7
+      }
+    }
+  }
+}

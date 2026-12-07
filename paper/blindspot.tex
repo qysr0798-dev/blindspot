@@ -1,0 +1,469 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+% Author metadata (fill in before submission)
+% ORCID: 0000-0000-0000-0000   <-- replace with your ORCID iD
+% Zenodo DOI of the artifact: 10.5281/zenodo.XXXXXXX   <-- replace after the first Zenodo release
+
+\begin{document}
+
+\title{BLINDSPOT: Evidence-Gated Repair of Sigma Detection Rules\\ with Hidden-Test Validation in an Instrumented Range}
+
+\author{\IEEEauthorblockN{Mohammed Qaisar Fadel}
+\IEEEauthorblockA{Cybersecurity Engineering Technologies\\
+Iraq}}
+
+\maketitle
+
+\begin{abstract}
+Security operations centres run thousands of signature rules that were written once and rarely
+re-tested. When an attacker changes a flag, a path or a binary name, a rule can stop firing without any
+alert that it has done so. Recent work generates new rules with large language models or detects evasions
+with a separate classifier; far less attention has gone to repairing the rules an organisation already
+runs without breaking them. We present BLINDSPOT, a closed-loop system that measures existing Sigma rules
+against executed attacks, proposes repairs, and accepts a repair only when it passes measurable
+non-regression guards: no lost baseline or lab detections, no new benign alerts, no widening into other
+techniques, no drop in the overall assessment score, no learned indicators of compromise, and no
+exclusion of a process that the rule itself selects. Generalisation is measured on hidden test variants
+that the repair process never sees. We evaluate BLINDSPOT in an instrumented two-host range with a
+kernel-level process sensor, in a guard ablation, and on the external AMIDES benchmark (279 SigmaHQ rules,
+451 real attack events, 701 benign command lines). In the range, guarded repair raised hidden-test
+detection from 48.3\% to 51.7\% (62.1\% with two hand-written gap rules) and halved benign alerts
+(37 to 19 of 418); the detection gain is not statistically significant at this sample size, and we say so.
+On AMIDES, repaired rules kept every real match they had (435/435) and added no benign alerts. The external
+run also exposed one self-defeating repair, which led to a new guard. Removing the noise and scope guards
+in the ablation raised detection by a few events but increased benign alerts by 50\%. We release the
+engine, range, scripts and data.
+\end{abstract}
+
+\begin{IEEEkeywords}
+detection engineering, Sigma rules, SIEM, rule repair, adversary emulation, security operations
+\end{IEEEkeywords}
+
+\section{Introduction}
+Signature-based detection remains the backbone of most security operations centres (SOCs). The Sigma
+format~\cite{sigmahq} lets defenders share rules across SIEM products, and the public SigmaHQ repository
+holds several thousand of them. Rules are cheap to write and expensive to maintain: a rule that matches
+\texttt{-EncodedCommand} misses \texttt{-ec}; a rule that names \texttt{/usr/bin/wget} misses a copy in
+\texttt{/tmp}. Uetz et al.\ showed that a large share of SigmaHQ rules can be evaded by small,
+semantics-preserving edits~\cite{amides}, and SPECTRA generates such edits automatically~\cite{spectra}.
+
+Two lines of work respond to this. The first generates new rules, increasingly with large language
+models (LLMs), from threat reports~\cite{sigmerge,autosigma} or from attack simulations~\cite{attacksim2rule},
+sometimes with automatic validation gates~\cite{sigmaseal}. The second adds a learned detector beside the
+rules to catch evasions~\cite{amides}. Both leave a practical question open: \emph{given the rules a SOC
+already runs, how can they be repaired automatically without making them worse?} A repair that adds a
+detection but also fires on every backup job, learns the attacker's IP address, or silently excludes the
+very binary it was meant to catch is a regression that a busy team may not notice for months.
+
+BLINDSPOT treats rule repair as a guarded search. A panel of measurement agents (the \emph{Judge}) scores a
+rule on executed attacks, evasion variants and benign activity; an evidence gate refuses a good score to
+any rule with no measured detection. A repair engine (\emph{AutoFix}) proposes concrete edits and accepts
+one only if a set of non-regression guards hold. Accepted repairs then pass a four-eyes approval recorded
+in a hash-chained audit log. Generalisation is measured on hidden test variants recorded in an
+instrumented range.
+
+\textbf{Contributions.}
+\begin{enumerate}
+\item A repair method for \emph{existing} Sigma rules in which every candidate edit must satisfy six
+measurable guards (Section~\ref{sec:autofix}), including an indicator-of-compromise filter and a
+self-exclusion guard that we added after it was exposed by external data.
+\item An instrumented range that records attacks with a kernel-level process sensor, splits command
+variants into train and hidden test sets, and feeds repairs back to the same rule store
+(Section~\ref{sec:range}).
+\item An evaluation in the range, a guard ablation, and an external non-regression study on the AMIDES
+benchmark, with interval estimates and exact paired tests, including the results that do not favour the
+system (Section~\ref{sec:eval}).
+\item An open release of the engine, range, scripts and recorded data for reproduction
+(Section~\ref{sec:avail}).
+\end{enumerate}
+
+\section{Background and Related Work}\label{sec:related}
+\textbf{Sigma and rule quality.} Sigma rules declare a log source, named selections of field conditions
+with modifiers (\texttt{contains}, \texttt{endswith}, \texttt{re}, \ldots), and a boolean condition over
+selections~\cite{sigmahq}. Static linters such as sigmalint assess rule quality from the text
+alone~\cite{sigmalint}. Long and Evans studied how public detection rules evolve~\cite{longevans}, and the
+``exclusion ratchet'' analysis documents how false-positive exclusions accumulate in SigmaHQ over
+time~\cite{ratchet}; both motivate measuring every narrowing edit before it is accepted.
+
+\textbf{Evasion of SIEM rules.} AMIDES pairs rules with a misuse classifier trained on benign data and
+rule filters, and detects evasions that the rules miss~\cite{amides}. SPECTRA produces evasions against
+Windows Sigma rules~\cite{spectra}. These works measure or compensate for rule weakness; they do not
+change the rule.
+
+\textbf{Rule generation and refinement.} SIGMERGE~\cite{sigmerge} and AutoSigma~\cite{autosigma} derive
+Sigma rules from threat-intelligence text; ARMS mutates a rule into variants for related
+techniques~\cite{arms}; RuleGenie recommends consolidating redundant rules with a human in the
+loop~\cite{rulegenie}; ADÉ evaluates and iterates LLM-written email detection rules~\cite{ade};
+CTI-REALM benchmarks agents that write rules on emulated telemetry~\cite{ctirealm}. FTRD chains threat
+reports, emulation and iterative Sigma authoring~\cite{ftrd}, and Maiorano converts attack-simulation output
+into rules deterministically~\cite{attacksim2rule}. SigmaSeal, the closest system we found, replays
+LLM-written Sigma rules on attack, evasion and benign events, evaluates on held-out events, and requires a
+signed human approval~\cite{sigmaseal}. It targets \emph{new} rules on synthetic events, whereas BLINDSPOT
+repairs rules already in production and measures them on attacks executed in a range.
+
+\textbf{Emulation-based validation.} Madani et al.\ benchmark detection improvements through
+instrumented adversary emulation~\cite{madani}; they note that rules were evaluated on the scenarios they
+were derived from. Commercial breach-and-attack-simulation products validate rules and suggest
+fixes~\cite{picus}, and a granted patent covers modifying detection logic after a simulated
+attack~\cite{us10089475}. We do not claim the general idea of ``simulate, then adjust the rule''. Our claim
+is narrower: specific, measurable acceptance guards for automatic repair of existing rules, combined with
+a hidden-test split and an external non-regression benchmark.
+
+\textbf{Alert triage.} Multi-agent LLM triage has been studied in CORTEX~\cite{cortex}. BLINDSPOT includes
+a deterministic Tier-1 triage stage, but we do not evaluate it with analysts and make no claim about it here.
+
+Table~\ref{tab:related} summarises the overlap.
+
+\begin{table}[t]
+\caption{Closest work. \checkmark{} = present, $\sim$ = narrower form, -- = absent.}
+\label{tab:related}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}
+\toprule
+ & Executed & Repairs & Regression & Hidden & Human \\
+ & attacks & existing rule & guards & test & approval \\
+\midrule
+SigmaSeal~\cite{sigmaseal} & $\sim$ & -- & \checkmark & \checkmark & \checkmark \\
+Madani et al.~\cite{madani} & \checkmark & -- (manual) & -- & -- & $\sim$ \\
+ARMS~\cite{arms} & $\sim$ & $\sim$ (variants) & -- & -- & $\sim$ \\
+AMIDES~\cite{amides} & $\sim$ & -- & -- & $\sim$ & -- \\
+FTRD~\cite{ftrd} & \checkmark & -- (manual) & -- & -- & -- \\
+SIGMERGE~\cite{sigmerge} & -- & -- & -- & -- & $\sim$ \\
+\textbf{BLINDSPOT} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Problem and Threat Model}
+A SOC holds a set of rules $R$. For a rule $r$, let $D(r)$ be the number of baseline catalogue attacks it
+detects, $L(r)$ the number of training-lab attack events it detects, $F(r)$ the number of benign events it
+alerts on, $B(r)$ the number of attack events of \emph{other} techniques it fires on (``bleed''), $O(r)$
+the set of out-of-scope telemetry it touches, and $S(r)\in[0,100]$ the Judge's overall score. A repair
+is a rule $r'$ obtained by a finite edit of $r$'s detection block. The goal is to find repairs that raise
+detection on unseen variants of the same techniques while not degrading any of the other quantities.
+
+The adversary is an intruder who already holds a foothold and varies command lines, binary paths and
+flags to stay under existing rules; the threat model covers process-creation and authentication telemetry
+on Linux and Windows. Out of scope are kernel-level rootkits that blind the sensor and attacks on the SIEM
+itself.
+
+\section{System Design}\label{sec:design}
+Figure~\ref{fig:arch} shows the loop.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=3.2mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=6.5mm, minimum width=33mm, inner sep=2.5pt},
+  side/.style={draw, rounded corners=2pt, align=center, minimum height=6.5mm, minimum width=17mm, inner sep=2.5pt},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (range) {Instrumented range (attacks + benign)};
+\node[box, below=of range] (labs) {Labs: train $|$ hidden test};
+\node[box, below=of labs] (judge) {Judge: 9 agents + evidence gate};
+\node[box, below=of judge] (fix) {AutoFix: candidate edits};
+\node[box, below=of fix] (guard) {Guards: $D,L,F,B,O,S$, IOC, self};
+\node[box, below=of guard] (appr) {Four-eyes approval + audit chain};
+\node[side, left=4mm of judge] (rules) {Rule store\\(Sigma)};
+\node[side, right=4mm of appr] (triage) {Tier-1 triage\\(live alerts)};
+\draw[arr] (range) -- (labs);
+\draw[arr] (labs) -- node[right, font=\scriptsize]{train only} (judge);
+\draw[arr] (judge) -- (fix);
+\draw[arr] (fix) -- (guard);
+\draw[arr] (guard) -- (appr);
+\draw[arr] (rules) -- (judge);
+\draw[arr] (appr.west) -| (rules.south);
+\draw[arr] (appr) -- (triage);
+\end{tikzpicture}
+\caption{BLINDSPOT's closed loop. Only training labs reach the Judge and AutoFix; hidden test labs are used
+only for measurement.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Engine}
+Rules are compiled to a normalised form and evaluated by a dependency-free Go engine that implements
+Sigma modifiers, wildcards, field references and condition expressions. Windows events from EVTX,
+Winlogbeat/ECS or JSON are normalised to Sigma field names.
+
+\subsection{Judge}
+The Judge runs nine agents on a rule: syntax, detection (baseline catalogue attacks), evasion (variants
+derived from a knowledge base of known bypasses), labs (real training-lab events), noise (benign corpus),
+specificity, quality, performance and coverage. Each agent returns a score, a status and findings. The
+overall score is a weighted mean over the agents that have evidence, with weights detection 0.30,
+evasion 0.25, noise 0.22, labs 0.20, specificity 0.08, quality 0.07, performance 0.04, coverage 0.04.
+An optional LLM reviewer adds comments but carries no weight.
+
+\textbf{Evidence gate.} A rule that detects neither a catalogue attack nor a lab event is marked
+\emph{unverified} and its score is capped at 49, whatever its syntax or metadata quality. This prevents a
+well-formatted rule that has never been shown to fire from receiving an ``acceptable'' verdict.
+
+\subsection{AutoFix and its guards}\label{sec:autofix}
+AutoFix proposes edits in a fixed order: drop case-sensitive matching, generalise absolute paths to file
+names, add Windows dash variants, append evasion-knowledge hints to existing selections or as alternative
+groups, learn values from missed training-lab events, add noise exclusions, and tidy metadata. An LLM
+rewrite may be proposed last, subject to the same guards. A candidate $r'$ replaces the current best $r$
+only if
+\begin{equation}
+\begin{aligned}
+&D(r')\ge D(r)\ \wedge\ L(r')\ge L(r)\ \wedge\ F(r')\le F(r)\\
+&\wedge\ B(r')\le B(r)\ \wedge\ O(r')\subseteq O(r)\\
+&\wedge\ S(r')\ge S(r)\ \wedge\ \kappa(r') \succ \kappa(r),
+\end{aligned}
+\label{eq:guard}
+\end{equation}
+where $\kappa=(D,L,E,-F,-B,S)$ is compared lexicographically and $E$ counts detected evasion variants.
+Two further guards constrain how candidates are built:
+\begin{itemize}
+\item \textbf{IOC filter.} Tokens that look like indicators of compromise (IPv4/IPv6 addresses, URLs,
+long hex strings, base64 blobs) are never learned from lab events. An IP address separates one intrusion
+from another; it does not describe behaviour.
+\item \textbf{Self-exclusion guard.} A noise exclusion may not name a process that the rule's own positive
+selections name. We added this guard after the external evaluation in Section~\ref{sec:amides} showed a
+rule excluding the very binary it was written to catch.
+\end{itemize}
+When an evasion hint gains detections but adds false positives, AutoFix may attach up to five exclusions
+to that candidate; the combined edit must still satisfy Eq.~\eqref{eq:guard}.
+
+\subsection{Approval, audit and triage}
+Accepted repairs are not applied automatically. Each creates an approval request that a second person must
+decide; autonomous actions are disabled by default. Every decision is written to an audit log in which each
+entry carries an HMAC over its content and the previous entry's hash, so that edits to history are
+detectable. Live events are matched by the same rules and scored by a deterministic Tier-1 triage stage.
+
+\section{Instrumented Range}\label{sec:range}
+\label{sec:rangedesign}
+The range consists of two containers on an internal Docker network with no route outside: a target host
+(Ubuntu 24.04 with SSH, cron, rsyslog and weak accounts) and an attacker host that runs a reverse-shell
+listener, a payload web server and an SSH password-spraying client.
+
+\textbf{Sensor.} Each attack script runs on the target under \texttt{strace -f} restricted to
+\texttt{execve}, \texttt{clone}, \texttt{clone3}, \texttt{fork} and \texttt{vfork}. Each started program
+becomes a process-creation event with Sysmon-for-Linux field names (\texttt{Image}, \texttt{CommandLine},
+\texttt{ParentImage}, \texttt{User}, \ldots). SSH authentication lines from \texttt{auth.log} become
+authentication events.
+
+\textbf{Curriculum.} Nine ATT\&CK techniques are exercised over eight days: Unix shell (T1059.004),
+deobfuscation (T1140), ingress tool transfer (T1105), cron (T1053.003), history clearing (T1070.003), local
+account creation (T1136.001), setuid/setgid (T1548.001), system information discovery (T1082) and password
+spraying (T1110.003). Each technique has two to six command variants; odd-numbered variants form the
+training set and even-numbered variants the hidden test set. Each lab also contains benign activity drawn
+from 20 administrative command templates. Day 9 runs a six-step intrusion chain as test only; day 10
+re-measures everything.
+
+\textbf{Ground truth.} A malicious event is labelled by a regular expression on its command line written
+per variant; everything else the sensor records during that variant is treated as benign.
+
+\textbf{Rules.} The tenant starts with the seeded BLINDSPOT demonstration rules and 18 SigmaHQ Linux
+process-creation rules (DRL~1.1). Repairs from Linux labs are applied only to Linux rules.
+
+\section{Evaluation}\label{sec:eval}
+We ask four questions. \textbf{RQ1:} Does the engine evaluate real Sigma rules correctly?
+\textbf{RQ2:} Does guarded repair improve hidden-test detection and noise in the range?
+\textbf{RQ3:} What does each guard contribute? \textbf{RQ4:} Do repairs regress on external data that the
+system never saw? Intervals are Wilson 95\% score intervals~\cite{wilson}; paired comparisons on the same
+events use the exact McNemar test~\cite{mcnemar}.
+
+\subsection{RQ1: Engine fidelity}
+On the SigmaHQ repository, 3,777 of 3,779 rules compiled. On the 423 SigmaHQ regression samples that ship
+with an expected match count, the engine reproduced the expected count in all 423 cases.
+
+\subsection{RQ2: Range results}
+Table~\ref{tab:range} reports three stages. AutoFix ran 11 repair attempts; 7 were rejected by the guards
+and 4 were approved by the operator. Three clean runs produced identical numbers.
+
+\begin{table}[t]
+\caption{Range results. Train: 25 malicious events; hidden test: 29; benign: 418.}
+\label{tab:range}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccc}
+\toprule
+Stage & Train (95\% CI) & Hidden test (95\% CI) & Benign alerts \\
+\midrule
+Initial rules & 40.0 (23.4--59.3) & 48.3 (31.4--65.6) & 37 (8.9\%) \\
+After AutoFix & 44.0 (26.7--62.9) & 51.7 (34.4--68.6) & 19 (4.5\%) \\
++ 2 gap rules & 56.0 (37.1--73.3) & 62.1 (44.0--77.3) & 19 (4.5\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The four approved repairs raised the Judge scores of the Linux reverse-shell rule from 63.0 to 91.7, of
+curl usage from 76.5 to 87.8 and of system information discovery from 44.6 to 78.5; a fourth (wget)
+changed metadata only. The detection gain from AutoFix is one hidden-test event (McNemar $p=1.0$); with the
+two hand-written gap rules it is four events ($p=0.125$). \emph{Neither is statistically significant at
+this sample size.} The reduction in benign alerts, 18 events removed and none added, is significant under
+McNemar ($p<10^{-5}$), but the benign events come from 20 repeated command templates, so they are not
+independent and this $p$-value overstates the evidence.
+
+The range also exposed blind spots that no edit of the existing rules could close: local account creation
+(T1136.001) had no Linux rule, a history-deletion rule carried the wrong technique tag (T1070.003), the
+setuid rule required \texttt{chown root} which our variants did not use (T1548.001), and password spraying
+(T1110.003) needs a correlation rule over authentication events, which single-event Sigma cannot express.
+The day-9 chain was detected in 5 of 6 steps. On the live feed, 252 events produced 43 alerts, of which
+the triage stage escalated 42.
+
+Three failures during development became design changes: a harness token leaked into learned hints;
+AutoFix learned the attacker's IP address (now blocked by the IOC filter); and a repair that lowered the
+overall score from 49.0 to 39.2 was accepted until the $S'\ge S$ guard was added.
+
+\subsection{RQ3: Guard ablation}
+To isolate the guards, we repaired all 19 Linux rules once against the training labs of the final range
+state, with each guard removed in turn, and scored every configuration on the same recorded events
+(Table~\ref{tab:ablation}). This one-shot setting differs from the day-by-day loop of RQ2, so its baseline
+differs slightly.
+
+\begin{table}[t]
+\caption{Guard ablation (one-shot repair, same events). Detected events and benign alerts (of 418).}
+\label{tab:ablation}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+Configuration & Train & Test & Benign & IOCs \\
+ & /25 & /29 & alerts & learned \\
+\midrule
+Original rules & 10 & 13 & 38 & -- \\
+Full guards & 11 & 15 & 38 & 0 \\
+No $S'\ge S$ & 11 & 15 & 38 & 0 \\
+No IOC filter & 11 & 15 & 38 & 0 \\
+No $F$, $B$, $O$ guards & 12 & 16 & 57 & 0 \\
+No guards (gain only) & 13 & 18 & 57 & 1 \\
+No range labs (synthetic only) & 10 & 14 & 38 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Removing the noise and scope guards bought one more detection on each split at the price of 19 extra
+benign alerts, a 50\% increase. Removing every guard gained five hidden-test detections over the original
+rules but with the same 50\% noise increase and one learned indicator of compromise. Without range labs,
+repairs drew only on the synthetic catalogue and gained one test event. The score guard and IOC filter
+changed nothing in this one-shot setting; in the sequential run of RQ2 each of them blocked a real failure
+(the IP address and the 49.0$\to$39.2 repair). This is the main trade-off of the method: guards cost some
+detection in exchange for not adding noise, and the choice to keep them is a policy choice that the data
+makes explicit.
+
+\subsection{RQ4: External non-regression on AMIDES}\label{sec:amides}
+AMIDES~\cite{amides} publishes 288 SigmaHQ process-creation rules (as converted filters), real attack
+events recorded in the SOCBED testbed that match them, five evasions the authors chose to publish, and
+701 benign SOCBED command lines. We took each rule's original YAML from the SigmaHQ release AMIDES was
+built on (0.19.1), matched by rule identifier; all 288 resolved. No AMIDES data was available to AutoFix.
+
+Nine multi-document rules (\texttt{action: global}) are not yet supported, leaving 279. AutoFix changed the
+detection logic of 16 rules; their mean Judge score rose from 57.1 to 74.2. Table~\ref{tab:amides} gives the
+external measures.
+
+\begin{table}[t]
+\caption{AMIDES external evaluation (279 rules).}
+\label{tab:amides}
+\centering
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+Measure & Original & Repaired \\
+\midrule
+Real match events detected (of 443) & 435 & 435 \\
+Benign SOCBED alerts (701 lines) & 34 & 34 \\
+Published evasions detected (of 5) & 0 & 0 \\
+Cross-fires on other rules' attacks & 184 & 189 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Before the self-exclusion guard, one repair did regress: for a local-account discovery rule, AutoFix
+excluded \texttt{net.exe} as noise because the synthetic benign corpus contained \texttt{net.exe}
+activity, and the rule lost one of its four real matches. The rule's own selection names \texttt{net.exe},
+so the exclusion contradicted the rule. We added the guard, after which no rule lost a real match. We
+report the pre-guard result because, once the guard was designed from this observation, AMIDES is no longer
+a blind test for that particular guard.
+
+The net change of five cross-fires (seven added, two removed by a noise exclusion) comes from two encoded-PowerShell rules whose repairs added
+\texttt{-encodedcommand} and \texttt{-ec} variants; the extra events belong to other AMIDES rules that also
+describe encoded PowerShell, so they are overlapping true positives rather than false alarms. None of the
+five published evasions were caught before or after repair: the evasion knowledge base does not cover them,
+and our guards forbid learning from the AMIDES data. The eight real match events missed by the original
+rules are not recovered either.
+
+The second external result is the SigmaHQ regression data: on 77 real samples from techniques in our
+catalogue, repaired SigmaHQ rules detected 15 versus 10 for the originals, with cross-fires rising from 0
+to 1.
+
+\section{Discussion and Threats to Validity}
+\textbf{Small samples.} The range has 54 malicious events; intervals overlap and the detection gains are not
+significant. The value of the range is that every number is reproducible and every failure is
+inspectable; a larger target set (Windows with Sysmon and Atomic Red Team) is the next step.
+
+\textbf{Benign realism.} Benign events come from 20 command templates and SOCBED command lines. Real
+enterprise noise is larger and more varied; the noise guard is only as good as the benign corpus.
+
+\textbf{Ground truth by regular expression.} Labels are defined by expressions we wrote. A second
+person reviewing the labels blind to results would reduce this bias.
+
+\textbf{Sensor scope.} The sensor sees process creation and SSH authentication only; file, network and
+registry rules cannot be exercised in the range.
+
+\textbf{Name-based exclusions.} Noise exclusions trust process names, which an attacker can choose. AutoFix
+labels each such exclusion for review, and approval is mandatory.
+
+\textbf{Evasion coverage.} Repairs only add variants that the knowledge base or training labs contain. They
+did not catch AMIDES' published evasions, and we make no claim of robustness to novel evasions.
+
+\textbf{LLM.} All reported results use the deterministic path with the LLM disabled, so they do not depend
+on a model provider. The effect of LLM proposals under the same guards is left to future work.
+
+\section{Ethics}
+All attacks ran in an isolated range with no outbound route, against hosts we built. AMIDES and SigmaHQ
+data are public and used under their licences (GPL-3.0 and DRL~1.1). No personal data was collected.
+
+\section{Artifact Availability}\label{sec:avail}
+The engine, API, range, rules, evaluation scripts (\texttt{tools/external\_amides.py},
+\texttt{tools/ablation\_range.py}) and all result files are released as BLINDSPOT v1.5.1 and archived on
+Zenodo with a DOI.
+
+\section{Conclusion}
+Automatic repair of existing detection rules is useful only if it can be trusted not to make them worse.
+BLINDSPOT accepts a repair only under explicit, measurable guards, measures it on hidden variants, and
+asks a human to approve it. In our range and on an external benchmark, guarded repairs kept every real
+detection and did not add benign alerts, while detection gains were small and not yet significant. The
+ablation shows what the guards cost and what they prevent. Larger ranges and real enterprise noise are
+the next tests.
+
+\begin{thebibliography}{99}
+\bibitem{sigmahq} SigmaHQ, ``Sigma: generic signature format for SIEM systems,'' GitHub repository, \url{https://github.com/SigmaHQ/sigma}.
+\bibitem{amides} R.~Uetz, M.~Herzog, L.~Hackländer, S.~Schwarz, and M.~Henze, ``You cannot escape me: Detecting evasions of SIEM rules in enterprise networks,'' in \emph{Proc. 33rd USENIX Security Symposium}, 2024.
+\bibitem{spectra} Shoaib \emph{et al.}, ``SPECTRA: Catch me if you can,'' preprint, \url{https://dartlab.org/assets/pdf/spectra.pdf}.
+\bibitem{sigmerge} Cai \emph{et al.}, ``From texts to rules (SIGMERGE),'' in \emph{Proc. 35th USENIX Security Symposium}, 2026.
+\bibitem{autosigma} Ghaffarzadegan \emph{et al.}, ``AutoSigma,'' arXiv:2608.19011, 2026.
+\bibitem{attacksim2rule} Maiorano, ``From attack simulation to SIEM rule,'' arXiv:2606.05252, 2026.
+\bibitem{sigmaseal} SigmaSeal, open-source tool, \url{https://github.com/ramaswaa/sigmaseal}, Dec. 2026.
+\bibitem{sigmalint} ``Static quality assessment of Sigma detection rules (sigmalint),'' SSRN 6823718, 2026.
+\bibitem{longevans} Long and Evans, ``Evolution of log-based detection rules in public repositories,'' arXiv:2605.05383, 2026.
+\bibitem{ratchet} ``The exclusion ratchet,'' arXiv:2608.31062, 2026.
+\bibitem{arms} Ghaffarzadegan \emph{et al.}, ``ARMS: Automated rule mutation for emerging attack variants,'' arXiv:2610.24162, 2026.
+\bibitem{rulegenie} Shukla \emph{et al.}, ``RuleGenie,'' arXiv:2505.06701, 2025.
+\bibitem{ade} ``Evaluating LLM generated detection rules in cybersecurity,'' arXiv:2509.16749, 2025.
+\bibitem{ctirealm} ``CTI-REALM,'' arXiv:2603.13517, 2026.
+\bibitem{ftrd} Kara and Hasgul, ``FTRD,'' \emph{Ceylon Journal of Science}, vol.~55, no.~4, 2026, doi: 10.4038/cjs.v55i4.9455.
+\bibitem{madani} Madani, Ameur, and Bouzefrane, ``Benchmarking detection engineering improvements through instrumented adversary emulation,'' preprint, 2026.
+\bibitem{picus} Picus Security, ``Detection rule validation,'' \url{https://www.picussecurity.com/use-case/detection-rule-validation}.
+\bibitem{us10089475} ``Detection of security incidents through simulations,'' U.S. Patent 10\,089\,475.
+\bibitem{cortex} ``CORTEX: Collaborative LLM agents for high-stakes alert triage,'' arXiv:2510.00311, 2025.
+\bibitem{wilson} E.~B.~Wilson, ``Probable inference, the law of succession, and statistical inference,'' \emph{J. Amer. Statist. Assoc.}, vol.~22, no.~158, pp.~209--212, 1927.
+\bibitem{mcnemar} Q.~McNemar, ``Note on the sampling error of the difference between correlated proportions or percentages,'' \emph{Psychometrika}, vol.~12, no.~2, pp.~153--157, 1947.
+\end{thebibliography}
+
+\end{document}

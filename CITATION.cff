@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use BLINDSPOT, please cite it as below."
+title: "BLINDSPOT: Evidence-Gated Repair of Sigma Detection Rules with Hidden-Test Validation in an Instrumented Range"
+type: software
+license: AGPL-3.0-only
+repository-code: "https://github.com/xSaJaD/blindspot"
+version: 1.5.1
+date-released: 2026-12-07
+authors:
+  - family-names: "Fadel"
+    given-names: "Mohammed Qaisar"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"   # add your ORCID iD
+keywords: [detection engineering, Sigma, SIEM, rule repair, adversary emulation]
+# doi: 10.5281/zenodo.XXXXXXX   # add after the first Zenodo release

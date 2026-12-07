@@ -1,0 +1,152 @@
+{
+  "day": 5,
+  "labs": [
+    {
+      "technique": "T1070.003",
+      "split": "train",
+      "id": 9,
+      "lab": "D5 T1070.003 Clear command history (train)",
+      "day": 5,
+      "techniques": [
+        "T1070.003"
+      ],
+      "malicious": 2,
+      "detected": 1,
+      "detection_pct": 50.0,
+      "benign": 22,
+      "false_positives": 2,
+      "fp_by_rule": {
+        "System Information Discovery": 1,
+        "Curl Usage on Linux": 1
+      },
+      "caught_by": [
+        "History File Deletion"
+      ],
+      "missed": [
+        {
+          "Computer": "core-mme-02",
+          "User": "root",
+          "Image": "/usr/bin/ln",
+          "CommandLine": "ln -sf /dev/null /root/.bash_history",
+          "ParentImage": "/usr/bin/bash"
+        }
+      ],
+      "solved_at": 1796576893.4476337,
+      "first": {
+        "detection_pct": 50.0,
+        "false_positives": 2,
+        "at": 1796576893.4476337
+      }
+    },
+    {
+      "technique": "T1070.003",
+      "split": "test",
+      "id": 10,
+      "lab": "D5 T1070.003 Clear command history (test)",
+      "day": 5,
+      "techniques": [
+        "T1070.003"
+      ],
+      "malicious": 2,
+      "detected": 1,
+      "detection_pct": 50.0,
+      "benign": 22,
+      "false_positives": 2,
+      "fp_by_rule": {
+        "System Information Discovery": 1,
+        "Curl Usage on Linux": 1
+      },
+      "caught_by": [
+        "History File Deletion"
+      ],
+      "missed": [
+        {
+          "Computer": "core-mme-02",
+          "User": "root",
+          "Image": "/usr/bin/truncate",
+          "CommandLine": "truncate -s 0 /root/.bash_history",
+          "ParentImage": "/usr/bin/bash"
+        }
+      ],
+      "solved_at": 1796576893.4768975,
+      "first": {
+        "detection_pct": 50.0,
+        "false_positives": 2,
+        "at": 1796576893.4768975
+      }
+    }
+  ],
+  "alerts": 4,
+  "fixes_proposed": [],
+  "approved": 0,
+  "blind": [
+    "T1070.003"
+  ],
+  "progress": {
+    "solved": 10,
+    "days": [
+      {
+        "day": 1,
+        "labs": 2,
+        "train_events": 6,
+        "train_first_pct": 50.0,
+        "train_now_pct": 50.0,
+        "test_events": 3,
+        "test_first_pct": 66.7,
+        "test_now_pct": 66.7
+      },
+      {
+        "day": 2,
+        "labs": 2,
+        "train_events": 3,
+        "train_first_pct": 66.7,
+        "train_now_pct": 66.7,
+        "test_events": 3,
+        "test_first_pct": 100.0,
+        "test_now_pct": 100.0
+      },
+      {
+        "day": 3,
+        "labs": 2,
+        "train_events": 3,
+        "train_first_pct": 66.7,
+        "train_now_pct": 100.0,
+        "test_events": 3,
+        "test_first_pct": 33.3,
+        "test_now_pct": 66.7
+      },
+      {
+        "day": 4,
+        "labs": 2,
+        "train_events": 2,
+        "train_first_pct": 50.0,
+        "train_now_pct": 50.0,
+        "test_events": 2,
+        "test_first_pct": 50.0,
+        "test_now_pct": 50.0
+      },
+      {
+        "day": 5,
+        "labs": 2,
+        "train_events": 2,
+        "train_first_pct": 50.0,
+        "train_now_pct": 50.0,
+        "test_events": 2,
+        "test_first_pct": 50.0,
+        "test_now_pct": 50.0
+      }
+    ],
+    "overall": {
+      "train": {
+        "events": 16,
+        "detected": 10,
+        "pct": 62.5
+      },
+      "test": {
+        "events": 13,
+        "detected": 9,
+        "pct": 69.2
+      }
+    }
+  }
+}

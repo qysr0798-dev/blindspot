@@ -1,0 +1,7174 @@
+{
+ "summary": {
+  "rules": 288,
+  "evaluated": 279,
+  "errors": 9,
+  "benign_events": 701,
+  "match_events": 451,
+  "evasion_events": 5,
+  "changed_by_autofix": 279,
+  "with_match_data": 131,
+  "match_hits_before": 435,
+  "match_hits_after": 434,
+  "match_events_of_evaluated": 443,
+  "rules_losing_matches": [
+   "win_local_system_owner_account_discovery"
+  ],
+  "evasions_before": 0,
+  "evasions_after": 0,
+  "benign_fp_before": 34,
+  "benign_fp_after": 34,
+  "rules_with_new_fp": [],
+  "cross_fires_before": 184,
+  "cross_fires_after": 189,
+  "judge_mean_before": 49.7,
+  "judge_mean_after": 50.7,
+  "seconds": 28
+ },
+ "rules": [
+  {
+   "rule": "cmstp_execution",
+   "sigma_file": "rules/windows/process_creation/cmstp_execution.yml",
+   "title": "CMSTP Execution Process Creation",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "sysmon_apt_muddywater_dnstunnel",
+   "sigma_file": "rules/windows/process_creation/sysmon_apt_muddywater_dnstunnel.yml",
+   "title": "DNS Tunnel Technique from MuddyWater",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "sysmon_hack_wce",
+   "sigma_file": "rules/windows/process_creation/sysmon_hack_wce.yml",
+   "title": "Windows Credential Editor",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "sysmon_logon_scripts_userinitmprlogonscript_proc",
+   "sigma_file": "rules/windows/process_creation/sysmon_logon_scripts_userinitmprlogonscript_proc.yml",
+   "title": "Logon Scripts (UserInitMprLogonScript)",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 3
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 3
+   }
+  },
+  {
+   "rule": "sysmon_susp_plink_remote_forward",
+   "sigma_file": "rules/windows/process_creation/sysmon_susp_plink_remote_forward.yml",
+   "title": "Suspicious Plink Remote Forwarding",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_advanced_ip_scanner",
+   "sigma_file": "rules/windows/process_creation/win_advanced_ip_scanner.yml",
+   "title": "Advanced IP Scanner",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_apt29_thinktanks",
+   "sigma_file": "rules/windows/process_creation/win_apt_apt29_thinktanks.yml",
+   "title": "APT29",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_babyshark",
+   "sigma_file": "rules/windows/process_creation/win_apt_babyshark.yml",
+   "title": "Baby Shark Activity",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_bear_activity_gtr19",
+   "sigma_file": "rules/windows/process_creation/win_apt_bear_activity_gtr19.yml",
+   "title": "Judgement Panda Credential Access Activity",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_bluemashroom",
+   "sigma_file": "rules/windows/process_creation/win_apt_bluemashroom.yml",
+   "title": "BlueMashroom DLL Load",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_chafer_mar18",
+   "sigma_file": "rules/windows/process_creation/win_apt_chafer_mar18.yml",
+   "error": "parse: YAML error: expected a single document in the stream\n  in \"<unicode string>\", line 1, column 1:\n    action: global\n    ^\nbut found another document\n  in \"<unicode string>\", line 28, column 1:\n    ---\n    ^"
+  },
+  {
+   "rule": "win_apt_cloudhopper",
+   "sigma_file": "rules/windows/process_creation/win_apt_cloudhopper.yml",
+   "title": "WMIExec VBS Script",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_dragonfly",
+   "sigma_file": "rules/windows/process_creation/win_apt_dragonfly.yml",
+   "title": "CrackMapExecWin",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_elise",
+   "sigma_file": "rules/windows/process_creation/win_apt_elise.yml",
+   "title": "Elise Backdoor",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 2,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 2,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_emissarypanda_sep19",
+   "sigma_file": "rules/windows/process_creation/win_apt_emissarypanda_sep19.yml",
+   "title": "Emissary Panda Malware SLLauncher",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_empiremonkey",
+   "sigma_file": "rules/windows/process_creation/win_apt_empiremonkey.yml",
+   "error": "parse: YAML error: expected a single document in the stream\n  in \"<unicode string>\", line 1, column 1:\n    action: global\n    ^\nbut found another document\n  in \"<unicode string>\", line 19, column 1:\n    ---\n    ^"
+  },
+  {
+   "rule": "win_apt_equationgroup_dll_u_load",
+   "sigma_file": "rules/windows/process_creation/win_apt_equationgroup_dll_u_load.yml",
+   "title": "Equation Group DLL_U Load",
+   "n_matches": 1,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 1,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 1,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_evilnum_jul20",
+   "sigma_file": "rules/windows/process_creation/win_apt_evilnum_jul20.yml",
+   "title": "EvilNum Golden Chickens Deployment via OCX Files",
+   "n_matches": 1,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 1,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 1,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_gallium",
+   "sigma_file": "rules/windows/process_creation/win_apt_gallium.yml",
+   "error": "parse: YAML error: expected a single document in the stream\n  in \"<unicode string>\", line 1, column 1:\n    action: global\n    ^\nbut found another document\n  in \"<unicode string>\", line 17, column 1:\n    ---\n    ^"
+  },
+  {
+   "rule": "win_apt_greenbug_may20",
+   "sigma_file": "rules/windows/process_creation/win_apt_greenbug_may20.yml",
+   "title": "Greenbug Campaign Indicators",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_hurricane_panda",
+   "sigma_file": "rules/windows/process_creation/win_apt_hurricane_panda.yml",
+   "title": "Hurricane Panda Activity",
+   "n_matches": 2,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 2,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 2,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_judgement_panda_gtr19",
+   "sigma_file": "rules/windows/process_creation/win_apt_judgement_panda_gtr19.yml",
+   "title": "Judgement Panda Exfil Activity",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_ke3chang_regadd",
+   "sigma_file": "rules/windows/process_creation/win_apt_ke3chang_regadd.yml",
+   "title": "Ke3chang Registry Key Modifications",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_lazarus_activity_dec20",
+   "sigma_file": "rules/windows/process_creation/win_apt_lazarus_activity_dec20.yml",
+   "title": "Lazarus Activity",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_lazarus_loader",
+   "sigma_file": "rules/windows/process_creation/win_apt_lazarus_loader.yml",
+   "title": "Lazarus Loaders",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_lazarus_session_highjack",
+   "sigma_file": "rules/windows/process_creation/win_apt_lazarus_session_highjack.yml",
+   "title": "Lazarus Session Highjacker",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_mustangpanda",
+   "sigma_file": "rules/windows/process_creation/win_apt_mustangpanda.yml",
+   "title": "Mustang Panda Dropper",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_slingshot",
+   "sigma_file": "rules/windows/process_creation/win_apt_slingshot.yml",
+   "error": "parse: YAML error: expected a single document in the stream\n  in \"<unicode string>\", line 1, column 1:\n    action: global\n    ^\nbut found another document\n  in \"<unicode string>\", line 18, column 1:\n    ---\n    ^"
+  },
+  {
+   "rule": "win_apt_sofacy",
+   "sigma_file": "rules/windows/process_creation/win_apt_sofacy.yml",
+   "title": "Sofacy Trojan Loader Activity",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_ta17_293a_ps",
+   "sigma_file": "rules/windows/process_creation/win_apt_ta17_293a_ps.yml",
+   "title": "Ps.exe Renamed SysInternals Tool",
+   "n_matches": 1,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 1,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 1,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_ta505_dropper",
+   "sigma_file": "rules/windows/process_creation/win_apt_ta505_dropper.yml",
+   "title": "TA505 Dropper Load Pattern",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_taidoor",
+   "sigma_file": "rules/windows/process_creation/win_apt_taidoor.yml",
+   "title": "TAIDOOR RAT DLL Load",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_tropictrooper",
+   "sigma_file": "rules/windows/process_creation/win_apt_tropictrooper.yml",
+   "title": "TropicTrooper Campaign November 2018",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [
+    "Documented falsepositives."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_turla_comrat_may20",
+   "sigma_file": "rules/windows/process_creation/win_apt_turla_comrat_may20.yml",
+   "title": "Turla Group Commands May 2020",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [
+    "Added tactic tag attack.persistence."
+   ],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_unc2452_cmds",
+   "sigma_file": "rules/windows/process_creation/win_apt_unc2452_cmds.yml",
+   "title": "UNC2452 Process Creation Patterns",
+   "n_matches": 4,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 3
+   },
+   "after": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 3
+   }
+  },
+  {
+   "rule": "win_apt_unc2452_ps",
+   "sigma_file": "rules/windows/process_creation/win_apt_unc2452_ps.yml",
+   "title": "UNC2452 PowerShell Pattern",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_unidentified_nov_18",
+   "sigma_file": "rules/windows/process_creation/win_apt_unidentified_nov_18.yml",
+   "error": "parse: YAML error: expected a single document in the stream\n  in \"<unicode string>\", line 1, column 1:\n    action: global\n    ^\nbut found another document\n  in \"<unicode string>\", line 19, column 1:\n    ---\n    ^"
+  },
+  {
+   "rule": "win_apt_winnti_mal_hk_jan20",
+   "sigma_file": "rules/windows/process_creation/win_apt_winnti_mal_hk_jan20.yml",
+   "title": "Winnti Malware HK University Campaign",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_winnti_pipemon",
+   "sigma_file": "rules/windows/process_creation/win_apt_winnti_pipemon.yml",
+   "title": "Winnti Pipemon Characteristics",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_apt_wocao",
+   "sigma_file": "rules/windows/process_creation/win_apt_wocao.yml",
+   "error": "parse: YAML error: expected a single document in the stream\n  in \"<unicode string>\", line 1, column 1:\n    action: global\n    ^\nbut found another document\n  in \"<unicode string>\", line 27, column 1:\n    ---\n    ^"
+  },
+  {
+   "rule": "win_apt_zxshell",
+   "sigma_file": "rules/windows/process_creation/win_apt_zxshell.yml",
+   "title": "ZxShell Malware",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_attrib_hiding_files",
+   "sigma_file": "rules/windows/process_creation/win_attrib_hiding_files.yml",
+   "title": "Hiding Files with Attrib.exe",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_bootconf_mod",
+   "sigma_file": "rules/windows/process_creation/win_bootconf_mod.yml",
+   "title": "Modification of Boot Configuration",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_bypass_squiblytwo",
+   "sigma_file": "rules/windows/process_creation/win_bypass_squiblytwo.yml",
+   "title": "SquiblyTwo",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_change_default_file_association",
+   "sigma_file": "rules/windows/process_creation/win_change_default_file_association.yml",
+   "title": "Change Default File Association",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_cmdkey_recon",
+   "sigma_file": "rules/windows/process_creation/win_cmdkey_recon.yml",
+   "title": "Cmdkey Cached Credentials Recon",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_cmstp_com_object_access",
+   "sigma_file": "rules/windows/process_creation/win_cmstp_com_object_access.yml",
+   "title": "CMSTP UAC Bypass via COM Object Access",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_commandline_path_traversal",
+   "sigma_file": "rules/windows/process_creation/win_commandline_path_traversal.yml",
+   "title": "Cmd.exe CommandLine Path Traversal",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_control_panel_item",
+   "sigma_file": "rules/windows/process_creation/win_control_panel_item.yml",
+   "title": "Control Panel Items",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Excluded known-legitimate Image 'rundll32.exe' (6 false positive(s) on the benign corpus). Review: this trusts the process name."
+   ],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_copying_sensitive_files_with_credential_data",
+   "sigma_file": "rules/windows/process_creation/win_copying_sensitive_files_with_credential_data.yml",
+   "title": "Copying Sensitive Files with Credential Data",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_crime_fireball",
+   "sigma_file": "rules/windows/process_creation/win_crime_fireball.yml",
+   "title": "Fireball Archer Install",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_crime_maze_ransomware",
+   "sigma_file": "rules/windows/process_creation/win_crime_maze_ransomware.yml",
+   "title": "Maze Ransomware",
+   "n_matches": 4,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_crime_snatch_ransomware",
+   "sigma_file": "rules/windows/process_creation/win_crime_snatch_ransomware.yml",
+   "title": "Snatch Ransomware",
+   "n_matches": 6,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 6,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 6,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_data_compressed_with_rar",
+   "sigma_file": "rules/windows/process_creation/win_data_compressed_with_rar.yml",
+   "title": "Data Compressed - rar.exe",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_dns_exfiltration_tools_execution",
+   "sigma_file": "rules/windows/process_creation/win_dns_exfiltration_tools_execution.yml",
+   "title": "DNS Exfiltration and Tunneling Tools Execution",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_dsquery_domain_trust_discovery",
+   "sigma_file": "rules/windows/process_creation/win_dsquery_domain_trust_discovery.yml",
+   "title": "Domain Trust Discovery",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 3
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 3
+   }
+  },
+  {
+   "rule": "win_encoded_frombase64string",
+   "sigma_file": "rules/windows/process_creation/win_encoded_frombase64string.yml",
+   "title": "Encoded FromBase64String",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_encoded_iex",
+   "sigma_file": "rules/windows/process_creation/win_encoded_iex.yml",
+   "title": "Encoded IEX",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_etw_modification_cmdline",
+   "sigma_file": "rules/windows/process_creation/win_etw_modification_cmdline.yml",
+   "title": "COMPlus_ETWEnabled Command Line Arguments",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_etw_trace_evasion",
+   "sigma_file": "rules/windows/process_creation/win_etw_trace_evasion.yml",
+   "title": "Disable of ETW Trace",
+   "n_matches": 4,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_exfiltration_and_tunneling_tools_execution",
+   "sigma_file": "rules/windows/process_creation/win_exfiltration_and_tunneling_tools_execution.yml",
+   "title": "Exfiltration and Tunneling Tools Execution",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_exploit_cve_2015_1641",
+   "sigma_file": "rules/windows/process_creation/win_exploit_cve_2015_1641.yml",
+   "title": "Exploit for CVE-2015-1641",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_exploit_cve_2017_0261",
+   "sigma_file": "rules/windows/process_creation/win_exploit_cve_2017_0261.yml",
+   "title": "Exploit for CVE-2017-0261",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_exploit_cve_2017_11882",
+   "sigma_file": "rules/windows/process_creation/win_exploit_cve_2017_11882.yml",
+   "title": "Droppers Exploiting CVE-2017-11882",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_exploit_cve_2017_8759",
+   "sigma_file": "rules/windows/process_creation/win_exploit_cve_2017_8759.yml",
+   "title": "Exploit for CVE-2017-8759",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_exploit_cve_2019_1378",
+   "sigma_file": "rules/windows/process_creation/win_exploit_cve_2019_1378.yml",
+   "title": "Exploiting SetupComplete.cmd CVE-2019-1378",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_exploit_cve_2019_1388",
+   "sigma_file": "rules/windows/process_creation/win_exploit_cve_2019_1388.yml",
+   "title": "Exploiting CVE-2019-1388",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_exploit_cve_2020_10189",
+   "sigma_file": "rules/windows/process_creation/win_exploit_cve_2020_10189.yml",
+   "title": "Exploited CVE-2020-10189 Zoho ManageEngine",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_exploit_cve_2020_1048",
+   "sigma_file": "rules/windows/process_creation/win_exploit_cve_2020_1048.yml",
+   "title": "Suspicious PrinterPorts Creation (CVE-2020-1048)",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_exploit_cve_2020_1350",
+   "sigma_file": "rules/windows/process_creation/win_exploit_cve_2020_1350.yml",
+   "title": "DNS RCE CVE-2020-1350",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_file_permission_modifications",
+   "sigma_file": "rules/windows/process_creation/win_file_permission_modifications.yml",
+   "title": "File or Folder Permissions Modifications",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_grabbing_sensitive_hives_via_reg",
+   "sigma_file": "rules/windows/process_creation/win_grabbing_sensitive_hives_via_reg.yml",
+   "title": "Grabbing Sensitive Hives via Reg Utility",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_hack_bloodhound",
+   "sigma_file": "rules/windows/process_creation/win_hack_bloodhound.yml",
+   "title": "Bloodhound and Sharphound Hack Tool",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_hack_koadic",
+   "sigma_file": "rules/windows/process_creation/win_hack_koadic.yml",
+   "title": "Koadic Execution",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_hack_rubeus",
+   "sigma_file": "rules/windows/process_creation/win_hack_rubeus.yml",
+   "title": "Rubeus Hack Tool",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_hack_secutyxploded",
+   "sigma_file": "rules/windows/process_creation/win_hack_secutyxploded.yml",
+   "title": "SecurityXploded Tool",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_hh_chm",
+   "sigma_file": "rules/windows/process_creation/win_hh_chm.yml",
+   "title": "HH.exe Execution",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_hktl_createminidump",
+   "sigma_file": "rules/windows/process_creation/win_hktl_createminidump.yml",
+   "error": "parse: YAML error: expected a single document in the stream\n  in \"<unicode string>\", line 1, column 1:\n    action: global\n    ^\nbut found another document\n  in \"<unicode string>\", line 16, column 1:\n    ---\n    ^"
+  },
+  {
+   "rule": "win_html_help_spawn",
+   "sigma_file": "rules/windows/process_creation/win_html_help_spawn.yml",
+   "title": "HTML Help Shell Spawn",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_hwp_exploits",
+   "sigma_file": "rules/windows/process_creation/win_hwp_exploits.yml",
+   "title": "Suspicious HWP Sub Processes",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_impacket_lateralization",
+   "sigma_file": "rules/windows/process_creation/win_impacket_lateralization.yml",
+   "title": "Impacket Lateralization Detection",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_indirect_cmd",
+   "sigma_file": "rules/windows/process_creation/win_indirect_cmd.yml",
+   "title": "Indirect Command Execution",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_install_reg_debugger_backdoor",
+   "sigma_file": "rules/windows/process_creation/win_install_reg_debugger_backdoor.yml",
+   "title": "Suspicious Debugger Registration Cmdline",
+   "n_matches": 7,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 7,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 7,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_interactive_at",
+   "sigma_file": "rules/windows/process_creation/win_interactive_at.yml",
+   "title": "Interactive AT Job",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_invoke_obfuscation_obfuscated_iex_commandline",
+   "sigma_file": "rules/windows/process_creation/win_invoke_obfuscation_obfuscated_iex_commandline.yml",
+   "title": "Invoke-Obfuscation Obfuscated IEX Invocation",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_kernel_and_3rd_party_drivers_exploits_token_stealing",
+   "sigma_file": "rules/windows/process_creation/win_kernel_and_3rd_party_drivers_exploits_token_stealing.yml",
+   "title": "Windows Kernel and 3rd-Party Drivers Exploits Token Stealing",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_lethalhta",
+   "sigma_file": "rules/windows/process_creation/win_lethalhta.yml",
+   "title": "MSHTA Spwaned by SVCHOST",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_local_system_owner_account_discovery",
+   "sigma_file": "rules/windows/process_creation/win_local_system_owner_account_discovery.yml",
+   "title": "Local Accounts Discovery",
+   "n_matches": 4,
+   "n_evasions": 0,
+   "judge_before": 42.2,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Excluded known-legitimate Image 'net.exe' (12 false positive(s) on the benign corpus). Review: this trusts the process name."
+   ],
+   "before": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 4
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 4
+   }
+  },
+  {
+   "rule": "win_lsass_dump",
+   "sigma_file": "rules/windows/process_creation/win_lsass_dump.yml",
+   "title": "LSASS Memory Dumping",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 73.0,
+   "verdict_before": "weak",
+   "judge_after": 98.0,
+   "verdict_after": "strong",
+   "changed": true,
+   "changes": [
+    "Added an alternative group (Image|endswith: \\rundll32.exe, CommandLine|contains: MiniDump) for a variant using another tool.",
+    "Added 'comsvcs' to CommandLine|contains in selection 'selection1'.",
+    "Added an alternative group (Image|endswith: \\procdump.exe, CommandLine|contains:  -ma ) for a variant using another tool."
+   ],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 1
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 1
+   }
+  },
+  {
+   "rule": "win_mal_adwind",
+   "sigma_file": "rules/windows/process_creation/win_mal_adwind.yml",
+   "error": "parse: YAML error: expected a single document in the stream\n  in \"<unicode string>\", line 1, column 1:\n    action: global\n    ^\nbut found another document\n  in \"<unicode string>\", line 20, column 1:\n    ---\n    ^"
+  },
+  {
+   "rule": "win_malware_dridex",
+   "sigma_file": "rules/windows/process_creation/win_malware_dridex.yml",
+   "title": "Dridex Process Pattern",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_malware_dtrack",
+   "sigma_file": "rules/windows/process_creation/win_malware_dtrack.yml",
+   "title": "DTRACK Process Creation",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_malware_emotet",
+   "sigma_file": "rules/windows/process_creation/win_malware_emotet.yml",
+   "title": "Emotet Process Creation",
+   "n_matches": 8,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 8,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 8,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_malware_formbook",
+   "sigma_file": "rules/windows/process_creation/win_malware_formbook.yml",
+   "title": "Formbook Process Creation",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_malware_notpetya",
+   "sigma_file": "rules/windows/process_creation/win_malware_notpetya.yml",
+   "title": "NotPetya Ransomware Activity",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_malware_qbot",
+   "sigma_file": "rules/windows/process_creation/win_malware_qbot.yml",
+   "title": "QBot Process Creation",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_malware_ryuk",
+   "sigma_file": "rules/windows/process_creation/win_malware_ryuk.yml",
+   "title": "Ryuk Ransomware",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_malware_script_dropper",
+   "sigma_file": "rules/windows/process_creation/win_malware_script_dropper.yml",
+   "title": "WScript or CScript Dropper",
+   "n_matches": 10,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 10,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 10,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_malware_trickbot_recon_activity",
+   "sigma_file": "rules/windows/process_creation/win_malware_trickbot_recon_activity.yml",
+   "title": "Trickbot Malware Recon Activity",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_malware_trickbot_wermgr",
+   "sigma_file": "rules/windows/process_creation/win_malware_trickbot_wermgr.yml",
+   "title": "Trickbot Malware Activity",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_malware_wannacry",
+   "sigma_file": "rules/windows/process_creation/win_malware_wannacry.yml",
+   "title": "WannaCry Ransomware",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_mavinject_proc_inj",
+   "sigma_file": "rules/windows/process_creation/win_mavinject_proc_inj.yml",
+   "title": "MavInject Process Injection",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_meterpreter_or_cobaltstrike_getsystem_service_start",
+   "sigma_file": "rules/windows/process_creation/win_meterpreter_or_cobaltstrike_getsystem_service_start.yml",
+   "title": "Meterpreter or Cobalt Strike Getsystem Service Start",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_mimikatz_command_line",
+   "sigma_file": "rules/windows/process_creation/win_mimikatz_command_line.yml",
+   "title": "Mimikatz Command Line",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_mmc_spawn_shell",
+   "sigma_file": "rules/windows/process_creation/win_mmc_spawn_shell.yml",
+   "title": "MMC Spawning Windows Shell",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Documented falsepositives."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_mouse_lock",
+   "sigma_file": "rules/windows/process_creation/win_mouse_lock.yml",
+   "title": "Mouse Lock Credential Gathering",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_mshta_javascript",
+   "sigma_file": "rules/windows/process_creation/win_mshta_javascript.yml",
+   "title": "Mshta JavaScript Execution",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_mshta_spawn_shell",
+   "sigma_file": "rules/windows/process_creation/win_mshta_spawn_shell.yml",
+   "title": "MSHTA Spawning Windows Shell",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_net_enum",
+   "sigma_file": "rules/windows/process_creation/win_net_enum.yml",
+   "title": "Windows Network Enumeration",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 1
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 1
+   }
+  },
+  {
+   "rule": "win_net_user_add",
+   "sigma_file": "rules/windows/process_creation/win_net_user_add.yml",
+   "title": "Net.exe User Account Creation",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 74.9,
+   "verdict_before": "acceptable",
+   "judge_after": 98.0,
+   "verdict_after": "strong",
+   "changed": true,
+   "changes": [
+    "Added an alternative group (Image|endswith: \\powershell.exe, CommandLine|contains: New-LocalUser) for a variant using another tool.",
+    "Excluded known-legitimate ParentImage 'dcagentservice.exe' (4 false positive(s) on the benign corpus). Review: this trusts the process name."
+   ],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_netsh_allow_port_rdp",
+   "sigma_file": "rules/windows/process_creation/win_netsh_allow_port_rdp.yml",
+   "title": "Netsh RDP Port Opening",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_netsh_fw_add",
+   "sigma_file": "rules/windows/process_creation/win_netsh_fw_add.yml",
+   "title": "Netsh Port or Application Allowed",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 4
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 4
+   }
+  },
+  {
+   "rule": "win_netsh_fw_add_susp_image",
+   "sigma_file": "rules/windows/process_creation/win_netsh_fw_add_susp_image.yml",
+   "title": "Netsh Program Allowed with Suspcious Location",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_netsh_packet_capture",
+   "sigma_file": "rules/windows/process_creation/win_netsh_packet_capture.yml",
+   "title": "Capture a Network Trace with netsh.exe",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_netsh_port_fwd",
+   "sigma_file": "rules/windows/process_creation/win_netsh_port_fwd.yml",
+   "title": "Netsh Port Forwarding",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_netsh_port_fwd_3389",
+   "sigma_file": "rules/windows/process_creation/win_netsh_port_fwd_3389.yml",
+   "title": "Netsh RDP Port Forwarding",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_netsh_wifi_credential_harvesting",
+   "sigma_file": "rules/windows/process_creation/win_netsh_wifi_credential_harvesting.yml",
+   "title": "Harvesting of Wifi Credentials Using netsh.exe",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_network_sniffing",
+   "sigma_file": "rules/windows/process_creation/win_network_sniffing.yml",
+   "title": "Network Sniffing",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_new_service_creation",
+   "sigma_file": "rules/windows/process_creation/win_new_service_creation.yml",
+   "title": "New Service Creation",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_non_interactive_powershell",
+   "sigma_file": "rules/windows/process_creation/win_non_interactive_powershell.yml",
+   "title": "Non Interactive PowerShell",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 33.4,
+   "verdict_before": "weak",
+   "judge_after": 61.6,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Added '\\pwsh.exe' to Image|endswith in selection 'selection'.",
+    "Added an alternative match on OriginalFileName 'PowerShell.EXE' to catch a renamed binary.",
+    "Excluded known-legitimate ParentImage 'svchost.exe' (23 false positive(s) on the benign corpus). Review: this trusts the process name.",
+    "Excluded known-legitimate ParentImage 'CcmExec.exe' (7 false positive(s) on the benign corpus). Review: this trusts the process name."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 4,
+    "cross_fires": 35
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 4,
+    "cross_fires": 33
+   }
+  },
+  {
+   "rule": "win_office_shell",
+   "sigma_file": "rules/windows/process_creation/win_office_shell.yml",
+   "title": "Microsoft Office Product Spawning Windows Shell",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 3
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 3
+   }
+  },
+  {
+   "rule": "win_office_spawn_exe_from_users_directory",
+   "sigma_file": "rules/windows/process_creation/win_office_spawn_exe_from_users_directory.yml",
+   "title": "MS Office Product Spawning Exe in User Dir",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_plugx_susp_exe_locations",
+   "sigma_file": "rules/windows/process_creation/win_plugx_susp_exe_locations.yml",
+   "title": "Executable Used by PlugX in Uncommon Location",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_possible_applocker_bypass",
+   "sigma_file": "rules/windows/process_creation/win_possible_applocker_bypass.yml",
+   "title": "Possible Applocker Bypass",
+   "n_matches": 6,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 6,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 6,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_possible_privilege_escalation_using_rotten_potato",
+   "sigma_file": "rules/windows/process_creation/win_possible_privilege_escalation_using_rotten_potato.yml",
+   "title": "Detection of Possible Rotten Potato",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_powershell_amsi_bypass",
+   "sigma_file": "rules/windows/process_creation/win_powershell_amsi_bypass.yml",
+   "title": "Powershell AMSI Bypass via .NET Reflection",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_powershell_audio_capture",
+   "sigma_file": "rules/windows/process_creation/win_powershell_audio_capture.yml",
+   "title": "Audio Capture via PowerShell",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_powershell_b64_shellcode",
+   "sigma_file": "rules/windows/process_creation/win_powershell_b64_shellcode.yml",
+   "title": "PowerShell Base64 Encoded Shellcode",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_powershell_bitsjob",
+   "sigma_file": "rules/windows/process_creation/win_powershell_bitsjob.yml",
+   "title": "Suspicious Bitsadmin Job via PowerShell",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_powershell_dll_execution",
+   "sigma_file": "rules/windows/process_creation/win_powershell_dll_execution.yml",
+   "title": "Detection of PowerShell Execution via DLL",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_powershell_downgrade_attack",
+   "sigma_file": "rules/windows/process_creation/win_powershell_downgrade_attack.yml",
+   "title": "PowerShell Downgrade Attack",
+   "n_matches": 6,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 6,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 6,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_powershell_download",
+   "sigma_file": "rules/windows/process_creation/win_powershell_download.yml",
+   "title": "PowerShell Download from URL",
+   "n_matches": 4,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_powershell_frombase64string",
+   "sigma_file": "rules/windows/process_creation/win_powershell_frombase64string.yml",
+   "title": "FromBase64String Command Line",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Added tactic tag attack.execution."
+   ],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_powershell_suspicious_parameter_variation",
+   "sigma_file": "rules/windows/process_creation/win_powershell_suspicious_parameter_variation.yml",
+   "title": "Suspicious PowerShell Parameter Substring",
+   "n_matches": 4,
+   "n_evasions": 0,
+   "judge_before": 46.1,
+   "verdict_before": "weak",
+   "judge_after": 98.0,
+   "verdict_after": "strong",
+   "changed": true,
+   "changes": [
+    "Added '-EncodedCommand' to CommandLine|contains in selection 'selection'.",
+    "Added '-enc ' to CommandLine|contains in selection 'selection'.",
+    "Added ' -e ' to CommandLine|contains in selection 'selection'.",
+    "Added '/enc ' to CommandLine|contains in selection 'selection'.",
+    "Added '\\pwsh.exe' to Image|endswith in selection 'selection'.",
+    "Added an alternative match on OriginalFileName 'PowerShell.EXE' to catch a renamed binary."
+   ],
+   "before": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 3
+   }
+  },
+  {
+   "rule": "win_powershell_xor_commandline",
+   "sigma_file": "rules/windows/process_creation/win_powershell_xor_commandline.yml",
+   "title": "Suspicious XOR Encoded PowerShell Command Line",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Added tactic tag attack.execution."
+   ],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_powersploit_empire_schtasks",
+   "sigma_file": "rules/windows/process_creation/win_powersploit_empire_schtasks.yml",
+   "title": "Default PowerSploit and Empire Schtasks Persistence",
+   "n_matches": 4,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_proc_wrong_parent",
+   "sigma_file": "rules/windows/process_creation/win_proc_wrong_parent.yml",
+   "title": "Windows Processes Suspicious Parent Directory",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_process_creation_bitsadmin_download",
+   "sigma_file": "rules/windows/process_creation/win_process_creation_bitsadmin_download.yml",
+   "title": "Bitsadmin Download",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_process_dump_rundll32_comsvcs",
+   "sigma_file": "rules/windows/process_creation/win_process_dump_rundll32_comsvcs.yml",
+   "title": "Process Dump via Rundll32 and Comsvcs.dll",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_psexesvc_start",
+   "sigma_file": "rules/windows/process_creation/win_psexesvc_start.yml",
+   "title": "PsExec Service Start",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_query_registry",
+   "sigma_file": "rules/windows/process_creation/win_query_registry.yml",
+   "title": "Query Registry",
+   "n_matches": 10,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Documented falsepositives."
+   ],
+   "before": {
+    "matches": 10,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 10,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_rdp_hijack_shadowing",
+   "sigma_file": "rules/windows/process_creation/win_rdp_hijack_shadowing.yml",
+   "title": "MSTSC Shadowing",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_redmimicry_winnti_proc",
+   "sigma_file": "rules/windows/process_creation/win_redmimicry_winnti_proc.yml",
+   "title": "RedMimicry Winnti Playbook Execute",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_remote_powershell_session_process",
+   "sigma_file": "rules/windows/process_creation/win_remote_powershell_session_process.yml",
+   "title": "Remote PowerShell Session",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_remote_time_discovery",
+   "sigma_file": "rules/windows/process_creation/win_remote_time_discovery.yml",
+   "title": "Discovery of a System Time",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 42.2,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Excluded known-legitimate ParentImage 'gpscript.exe' (13 false positive(s) on the benign corpus). Review: this trusts the process name."
+   ],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 3
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 3
+   }
+  },
+  {
+   "rule": "win_renamed_binary",
+   "sigma_file": "rules/windows/process_creation/win_renamed_binary.yml",
+   "title": "Renamed Binary",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 5
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 5
+   }
+  },
+  {
+   "rule": "win_renamed_binary_highly_relevant",
+   "sigma_file": "rules/windows/process_creation/win_renamed_binary_highly_relevant.yml",
+   "title": "Highly Relevant Renamed Binary",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 5
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 5
+   }
+  },
+  {
+   "rule": "win_renamed_jusched",
+   "sigma_file": "rules/windows/process_creation/win_renamed_jusched.yml",
+   "title": "Renamed jusched.exe",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_renamed_paexec",
+   "sigma_file": "rules/windows/process_creation/win_renamed_paexec.yml",
+   "title": "Execution of Renamed PaExec",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_renamed_powershell",
+   "sigma_file": "rules/windows/process_creation/win_renamed_powershell.yml",
+   "title": "Renamed PowerShell",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 3
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 3
+   }
+  },
+  {
+   "rule": "win_renamed_procdump",
+   "sigma_file": "rules/windows/process_creation/win_renamed_procdump.yml",
+   "title": "Renamed ProcDump",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_renamed_psexec",
+   "sigma_file": "rules/windows/process_creation/win_renamed_psexec.yml",
+   "title": "Renamed PsExec",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_run_powershell_script_from_ads",
+   "sigma_file": "rules/windows/process_creation/win_run_powershell_script_from_ads.yml",
+   "title": "Run PowerShell Script from ADS",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_sdbinst_shim_persistence",
+   "sigma_file": "rules/windows/process_creation/win_sdbinst_shim_persistence.yml",
+   "title": "Possible Shim Database Persistence via sdbinst.exe",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_service_execution",
+   "sigma_file": "rules/windows/process_creation/win_service_execution.yml",
+   "title": "Service Execution",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_service_stop",
+   "sigma_file": "rules/windows/process_creation/win_service_stop.yml",
+   "title": "Stop Windows Service",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 1
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 1
+   }
+  },
+  {
+   "rule": "win_shadow_copies_access_symlink",
+   "sigma_file": "rules/windows/process_creation/win_shadow_copies_access_symlink.yml",
+   "title": "Shadow Copies Access via Symlink",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_shadow_copies_creation",
+   "sigma_file": "rules/windows/process_creation/win_shadow_copies_creation.yml",
+   "title": "Shadow Copies Creation Using Operating Systems Utilities",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_shadow_copies_deletion",
+   "sigma_file": "rules/windows/process_creation/win_shadow_copies_deletion.yml",
+   "title": "Shadow Copies Deletion Using Operating Systems Utilities",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 5
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 5
+   }
+  },
+  {
+   "rule": "win_shell_spawn_susp_program",
+   "sigma_file": "rules/windows/process_creation/win_shell_spawn_susp_program.yml",
+   "title": "Windows Shell Spawning Suspicious Program",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_silenttrinity_stage_use",
+   "sigma_file": "rules/windows/process_creation/win_silenttrinity_stage_use.yml",
+   "error": "parse: YAML error: expected a single document in the stream\n  in \"<unicode string>\", line 1, column 1:\n    action: global\n    ^\nbut found another document\n  in \"<unicode string>\", line 20, column 1:\n    ---\n    ^"
+  },
+  {
+   "rule": "win_soundrec_audio_capture",
+   "sigma_file": "rules/windows/process_creation/win_soundrec_audio_capture.yml",
+   "title": "Audio Capture via SoundRecorder",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_spn_enum",
+   "sigma_file": "rules/windows/process_creation/win_spn_enum.yml",
+   "title": "Possible SPN Enumeration",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_adfind",
+   "sigma_file": "rules/windows/process_creation/win_susp_adfind.yml",
+   "title": "Suspicious AdFind Execution",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_bcdedit",
+   "sigma_file": "rules/windows/process_creation/win_susp_bcdedit.yml",
+   "title": "Possible Ransomware or Unauthorized MBR Modifications",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Documented falsepositives."
+   ],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_bginfo",
+   "sigma_file": "rules/windows/process_creation/win_susp_bginfo.yml",
+   "title": "Application Whitelisting Bypass via Bginfo",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_calc",
+   "sigma_file": "rules/windows/process_creation/win_susp_calc.yml",
+   "title": "Suspicious Calculator Usage",
+   "n_matches": 4,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_cdb",
+   "sigma_file": "rules/windows/process_creation/win_susp_cdb.yml",
+   "title": "Possible App Whitelisting Bypass via WinDbg/CDB as a Shellcode Runner",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_certutil_command",
+   "sigma_file": "rules/windows/process_creation/win_susp_certutil_command.yml",
+   "title": "Suspicious Certutil Command",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 77.8,
+   "verdict_before": "weak",
+   "judge_after": 96.3,
+   "verdict_after": "strong",
+   "changed": true,
+   "changes": [
+    "Excluded known-legitimate ParentImage 'CcmExec.exe' (7 false positive(s) on the benign corpus). Review: this trusts the process name."
+   ],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 4
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 4
+   }
+  },
+  {
+   "rule": "win_susp_certutil_encode",
+   "sigma_file": "rules/windows/process_creation/win_susp_certutil_encode.yml",
+   "title": "Certutil Encode",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_cli_escape",
+   "sigma_file": "rules/windows/process_creation/win_susp_cli_escape.yml",
+   "title": "Suspicious Commandline Escape",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_cmd_http_appdata",
+   "sigma_file": "rules/windows/process_creation/win_susp_cmd_http_appdata.yml",
+   "title": "Command Line Execution with Suspicious URL and AppData Strings",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_codepage_switch",
+   "sigma_file": "rules/windows/process_creation/win_susp_codepage_switch.yml",
+   "title": "Suspicious Code Page Switch",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_compression_params",
+   "sigma_file": "rules/windows/process_creation/win_susp_compression_params.yml",
+   "title": "Suspicious Compression Tool Parameters",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_comsvcs_procdump",
+   "sigma_file": "rules/windows/process_creation/win_susp_comsvcs_procdump.yml",
+   "title": "Process Dump via Comsvcs DLL",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 51.6,
+   "verdict_before": "weak",
+   "judge_after": 51.8,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Matched Image by file name (|endswith) instead of full path, so copies in other folders (SysWOW64, PowerShell 7...) are caught."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_conhost",
+   "sigma_file": "rules/windows/process_creation/win_susp_conhost.yml",
+   "title": "Conhost Parent Proces Executions",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_control_dll_load",
+   "sigma_file": "rules/windows/process_creation/win_susp_control_dll_load.yml",
+   "title": "Suspicious Control Panel DLL Load",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_copy_lateral_movement",
+   "sigma_file": "rules/windows/process_creation/win_susp_copy_lateral_movement.yml",
+   "title": "Copy from Admin Share",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 1
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 1
+   }
+  },
+  {
+   "rule": "win_susp_copy_system32",
+   "sigma_file": "rules/windows/process_creation/win_susp_copy_system32.yml",
+   "title": "Suspicious Copy From or To System32",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 1
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 1
+   }
+  },
+  {
+   "rule": "win_susp_covenant",
+   "sigma_file": "rules/windows/process_creation/win_susp_covenant.yml",
+   "title": "Covenant Launcher Indicators",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Documented falsepositives."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_crackmapexec_execution",
+   "sigma_file": "rules/windows/process_creation/win_susp_crackmapexec_execution.yml",
+   "title": "CrackMapExec Command Execution",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_crackmapexec_powershell_obfuscation",
+   "sigma_file": "rules/windows/process_creation/win_susp_crackmapexec_powershell_obfuscation.yml",
+   "title": "CrackMapExec PowerShell Obfuscation",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_csc",
+   "sigma_file": "rules/windows/process_creation/win_susp_csc.yml",
+   "title": "Suspicious Parent of Csc.exe",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_csc_folder",
+   "sigma_file": "rules/windows/process_creation/win_susp_csc_folder.yml",
+   "title": "Suspicious Csc.exe Source File Folder",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 6,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 6,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_curl_download",
+   "sigma_file": "rules/windows/process_creation/win_susp_curl_download.yml",
+   "title": "Suspicious Curl Usage on Windows",
+   "n_matches": 1,
+   "n_evasions": 1,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 1,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 1,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_curl_fileupload",
+   "sigma_file": "rules/windows/process_creation/win_susp_curl_fileupload.yml",
+   "title": "Suspicious Curl File Upload",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_curl_start_combo",
+   "sigma_file": "rules/windows/process_creation/win_susp_curl_start_combo.yml",
+   "title": "Curl Start Combination",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 1
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 1
+   }
+  },
+  {
+   "rule": "win_susp_dctask64_proc_inject",
+   "sigma_file": "rules/windows/process_creation/win_susp_dctask64_proc_inject.yml",
+   "title": "ZOHO Dctask64 Process Injection",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_desktopimgdownldr",
+   "sigma_file": "rules/windows/process_creation/win_susp_desktopimgdownldr.yml",
+   "title": "Suspicious Desktopimgdownldr Command",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_devtoolslauncher",
+   "sigma_file": "rules/windows/process_creation/win_susp_devtoolslauncher.yml",
+   "title": "Devtoolslauncher.exe Executes Specified Binary",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_direct_asep_reg_keys_modification",
+   "sigma_file": "rules/windows/process_creation/win_susp_direct_asep_reg_keys_modification.yml",
+   "title": "Direct Autorun Keys Modification",
+   "n_matches": 10,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 10,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 10,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_disable_ie_features",
+   "sigma_file": "rules/windows/process_creation/win_susp_disable_ie_features.yml",
+   "title": "Disabled IE Security Features",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 2
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 2
+   }
+  },
+  {
+   "rule": "win_susp_disable_raccine",
+   "sigma_file": "rules/windows/process_creation/win_susp_disable_raccine.yml",
+   "title": "Raccine Uninstall",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_ditsnap",
+   "sigma_file": "rules/windows/process_creation/win_susp_ditsnap.yml",
+   "title": "DIT Snapshot Viewer Use",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_dnx",
+   "sigma_file": "rules/windows/process_creation/win_susp_dnx.yml",
+   "title": "Application Whitelisting Bypass via Dnx.exe",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_double_extension",
+   "sigma_file": "rules/windows/process_creation/win_susp_double_extension.yml",
+   "title": "Suspicious Double Extension",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_dxcap",
+   "sigma_file": "rules/windows/process_creation/win_susp_dxcap.yml",
+   "title": "Application Whitelisting Bypass via Dxcap.exe",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_emotet_rudll32_execution",
+   "sigma_file": "rules/windows/process_creation/win_susp_emotet_rudll32_execution.yml",
+   "title": "Emotet RunDLL32 Process Creation",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_eventlog_clear",
+   "sigma_file": "rules/windows/process_creation/win_susp_eventlog_clear.yml",
+   "title": "Suspicious Eventlog Clear or Configuration Using Wevtutil",
+   "n_matches": 7,
+   "n_evasions": 0,
+   "judge_before": 97.3,
+   "verdict_before": "strong",
+   "judge_after": 98.0,
+   "verdict_after": "strong",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 7,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 7,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_exec_folder",
+   "sigma_file": "rules/windows/process_creation/win_susp_exec_folder.yml",
+   "title": "Executables Started in Suspicious Folder",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Matched Image by file name (|endswith) instead of full path, so copies in other folders (SysWOW64, PowerShell 7...) are caught."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_execution_path",
+   "sigma_file": "rules/windows/process_creation/win_susp_execution_path.yml",
+   "title": "Execution in Non-Executable Folder",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Matched Image by file name (|endswith) instead of full path, so copies in other folders (SysWOW64, PowerShell 7...) are caught."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_execution_path_webserver",
+   "sigma_file": "rules/windows/process_creation/win_susp_execution_path_webserver.yml",
+   "title": "Execution in Webserver Root Folder",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_explorer_break_proctree",
+   "sigma_file": "rules/windows/process_creation/win_susp_explorer_break_proctree.yml",
+   "title": "Explorer Root Flag Process Tree Break",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_file_characteristics",
+   "sigma_file": "rules/windows/process_creation/win_susp_file_characteristics.yml",
+   "title": "Suspicious File Characteristics Due to Missing Fields",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_findstr_lnk",
+   "sigma_file": "rules/windows/process_creation/win_susp_findstr_lnk.yml",
+   "title": "Findstr Launching .lnk File",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_firewall_disable",
+   "sigma_file": "rules/windows/process_creation/win_susp_firewall_disable.yml",
+   "title": "Firewall Disabled via Netsh",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_fsutil_usage",
+   "sigma_file": "rules/windows/process_creation/win_susp_fsutil_usage.yml",
+   "title": "Fsutil Suspicious Invocation",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_gup",
+   "sigma_file": "rules/windows/process_creation/win_susp_gup.yml",
+   "title": "Suspicious GUP Usage",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_iss_module_install",
+   "sigma_file": "rules/windows/process_creation/win_susp_iss_module_install.yml",
+   "title": "IIS Native-Code Module Command Line Installation",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_mpcmdrun_download",
+   "sigma_file": "rules/windows/process_creation/win_susp_mpcmdrun_download.yml",
+   "title": "Windows Defender Download Activity",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_msiexec_cwd",
+   "sigma_file": "rules/windows/process_creation/win_susp_msiexec_cwd.yml",
+   "title": "Suspicious MsiExec Directory",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_msiexec_web_install",
+   "sigma_file": "rules/windows/process_creation/win_susp_msiexec_web_install.yml",
+   "title": "MsiExec Web Install",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_msoffice",
+   "sigma_file": "rules/windows/process_creation/win_susp_msoffice.yml",
+   "title": "Malicious Payload Download via Office Binaries",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_net_execution",
+   "sigma_file": "rules/windows/process_creation/win_susp_net_execution.yml",
+   "title": "Net.exe Execution",
+   "n_matches": 8,
+   "n_evasions": 0,
+   "judge_before": 70.0,
+   "verdict_before": "weak",
+   "judge_after": 70.2,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Matched Image by file name (|endswith) instead of full path, so copies in other folders (SysWOW64, PowerShell 7...) are caught.",
+    "Excluded known-legitimate ParentImage 'dcagentservice.exe' (4 false positive(s) on the benign corpus). Review: this trusts the process name."
+   ],
+   "before": {
+    "matches": 8,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 8
+   },
+   "after": {
+    "matches": 8,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 8
+   }
+  },
+  {
+   "rule": "win_susp_netsh_dll_persistence",
+   "sigma_file": "rules/windows/process_creation/win_susp_netsh_dll_persistence.yml",
+   "title": "Suspicious Netsh DLL Persistence",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_ntdsutil",
+   "sigma_file": "rules/windows/process_creation/win_susp_ntdsutil.yml",
+   "title": "Invocation of Active Directory Diagnostic Tool (ntdsutil.exe)",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_odbcconf",
+   "sigma_file": "rules/windows/process_creation/win_susp_odbcconf.yml",
+   "title": "Application Whitelisting Bypass via DLL Loaded by odbcconf.exe",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_openwith",
+   "sigma_file": "rules/windows/process_creation/win_susp_openwith.yml",
+   "title": "OpenWith.exe Executes Specified Binary",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_outlook",
+   "sigma_file": "rules/windows/process_creation/win_susp_outlook.yml",
+   "title": "Suspicious Execution from Outlook",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_outlook_temp",
+   "sigma_file": "rules/windows/process_creation/win_susp_outlook_temp.yml",
+   "title": "Execution in Outlook Temp Folder",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_ping_hex_ip",
+   "sigma_file": "rules/windows/process_creation/win_susp_ping_hex_ip.yml",
+   "title": "Ping Hex IP",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_powershell_empire_launch",
+   "sigma_file": "rules/windows/process_creation/win_susp_powershell_empire_launch.yml",
+   "title": "Empire PowerShell Launch Parameters",
+   "n_matches": 5,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [
+    "Documented falsepositives."
+   ],
+   "before": {
+    "matches": 5,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 3
+   },
+   "after": {
+    "matches": 5,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 3
+   }
+  },
+  {
+   "rule": "win_susp_powershell_empire_uac_bypass",
+   "sigma_file": "rules/windows/process_creation/win_susp_powershell_empire_uac_bypass.yml",
+   "title": "Empire PowerShell UAC Bypass",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_powershell_enc_cmd",
+   "sigma_file": "rules/windows/process_creation/win_susp_powershell_enc_cmd.yml",
+   "title": "Suspicious Encoded PowerShell Command Line",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 45.8,
+   "verdict_before": "weak",
+   "judge_after": 92.1,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Added an alternative group (Image|endswith: \\powershell.exe, CommandLine|contains: -EncodedCommand) for a variant using another tool.",
+    "Added '-ec ' to CommandLine|contains in selection 'selection'.",
+    "Added '/enc ' to CommandLine|contains in selection 'selection'.",
+    "Added '\\pwsh.exe' to Image|endswith in selection 'selection'.",
+    "Documented falsepositives."
+   ],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 4
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 8
+   }
+  },
+  {
+   "rule": "win_susp_powershell_encoded_param",
+   "sigma_file": "rules/windows/process_creation/win_susp_powershell_encoded_param.yml",
+   "title": "PowerShell Encoded Character Syntax",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_powershell_hidden_b64_cmd",
+   "sigma_file": "rules/windows/process_creation/win_susp_powershell_hidden_b64_cmd.yml",
+   "title": "Malicious Base64 Encoded PowerShell Keywords in Command Lines",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_powershell_parent_combo",
+   "sigma_file": "rules/windows/process_creation/win_susp_powershell_parent_combo.yml",
+   "title": "Suspicious PowerShell Invocation Based on Parent Process",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_powershell_parent_process",
+   "sigma_file": "rules/windows/process_creation/win_susp_powershell_parent_process.yml",
+   "title": "Suspicious PowerShell Parent Process",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 48
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 48
+   }
+  },
+  {
+   "rule": "win_susp_procdump",
+   "sigma_file": "rules/windows/process_creation/win_susp_procdump.yml",
+   "title": "Suspicious Use of Procdump",
+   "n_matches": 1,
+   "n_evasions": 1,
+   "judge_before": 72.0,
+   "verdict_before": "weak",
+   "judge_after": 72.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 1,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 1,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_prog_location_process_starts",
+   "sigma_file": "rules/windows/process_creation/win_susp_prog_location_process_starts.yml",
+   "title": "Suspicious Program Location Process Starts",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Matched Image by file name (|endswith) instead of full path, so copies in other folders (SysWOW64, PowerShell 7...) are caught."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_ps_appdata",
+   "sigma_file": "rules/windows/process_creation/win_susp_ps_appdata.yml",
+   "title": "PowerShell Script Run in AppData",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_ps_downloadfile",
+   "sigma_file": "rules/windows/process_creation/win_susp_ps_downloadfile.yml",
+   "title": "PowerShell DownloadFile",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 1
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 1
+   }
+  },
+  {
+   "rule": "win_susp_psexec_eula",
+   "sigma_file": "rules/windows/process_creation/win_susp_psexec_eula.yml",
+   "title": "Psexec Accepteula Condition",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_psr_capture_screenshots",
+   "sigma_file": "rules/windows/process_creation/win_susp_psr_capture_screenshots.yml",
+   "title": "Psr.exe Capture Screenshots",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_rar_flags",
+   "sigma_file": "rules/windows/process_creation/win_susp_rar_flags.yml",
+   "title": "Rar with Password or Compression Level",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_rasdial_activity",
+   "sigma_file": "rules/windows/process_creation/win_susp_rasdial_activity.yml",
+   "title": "Suspicious RASdial Activity",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_recon_activity",
+   "sigma_file": "rules/windows/process_creation/win_susp_recon_activity.yml",
+   "title": "Suspicious Reconnaissance Activity",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 72.3,
+   "verdict_before": "weak",
+   "judge_after": 97.3,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Added an alternative group (Image|endswith: \\net.exe, CommandLine|contains:  /do) for a variant using another tool.",
+    "Excluded known-legitimate ParentImage 'gpscript.exe' (13 false positive(s) on the benign corpus). Review: this trusts the process name.",
+    "Added '\\net1.exe' to Image|endswith in selection 'selection'."
+   ],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 1
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 1
+   }
+  },
+  {
+   "rule": "win_susp_regsvr32_anomalies",
+   "sigma_file": "rules/windows/process_creation/win_susp_regsvr32_anomalies.yml",
+   "title": "Regsvr32 Anomaly",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_regsvr32_flags_anomaly",
+   "sigma_file": "rules/windows/process_creation/win_susp_regsvr32_flags_anomaly.yml",
+   "title": "Regsvr32 Flags Anomaly",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_renamed_dctask64",
+   "sigma_file": "rules/windows/process_creation/win_susp_renamed_dctask64.yml",
+   "title": "Renamed ZOHO Dctask64",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_renamed_debugview",
+   "sigma_file": "rules/windows/process_creation/win_susp_renamed_debugview.yml",
+   "title": "Renamed SysInternals Debug View",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_run_locations",
+   "sigma_file": "rules/windows/process_creation/win_susp_run_locations.yml",
+   "title": "Suspicious Process Start Locations",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_rundll32_activity",
+   "sigma_file": "rules/windows/process_creation/win_susp_rundll32_activity.yml",
+   "title": "Suspicious Rundll32 Activity",
+   "n_matches": 6,
+   "n_evasions": 0,
+   "judge_before": 63.9,
+   "verdict_before": "weak",
+   "judge_after": 80.6,
+   "verdict_after": "acceptable",
+   "changed": true,
+   "changes": [
+    "Added an alternative group (Image|endswith: \\rundll32.exe, CommandLine|contains: \\AppData\\Local\\Temp\\) for a variant using another tool.",
+    "Added 'vbscript:' to CommandLine|contains in selection 'selection'."
+   ],
+   "before": {
+    "matches": 6,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 6,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_rundll32_by_ordinal",
+   "sigma_file": "rules/windows/process_creation/win_susp_rundll32_by_ordinal.yml",
+   "title": "Suspicious Call by Ordinal",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_schtask_creation",
+   "sigma_file": "rules/windows/process_creation/win_susp_schtask_creation.yml",
+   "title": "Scheduled Task Creation",
+   "n_matches": 1,
+   "n_evasions": 1,
+   "judge_before": 67.4,
+   "verdict_before": "weak",
+   "judge_after": 97.9,
+   "verdict_after": "strong",
+   "changed": true,
+   "changes": [
+    "Matched Image by file name (|endswith) instead of full path, so copies in other folders (SysWOW64, PowerShell 7...) are caught.",
+    "Added an alternative group (Image|endswith: \\schtasks.exe, CommandLine|contains: -create) for a variant using another tool.",
+    "Excluded known-legitimate ParentImage 'GoogleUpdate.exe' (12 false positive(s) on the benign corpus). Review: this trusts the process name.",
+    "Excluded known-legitimate ParentImage 'OneDriveSetup.exe' (9 false positive(s) on the benign corpus). Review: this trusts the process name."
+   ],
+   "before": {
+    "matches": 1,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 1,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_script_execution",
+   "sigma_file": "rules/windows/process_creation/win_susp_script_execution.yml",
+   "title": "WSF/JSE/JS/VBA/VBE File Execution",
+   "n_matches": 4,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 8
+   },
+   "after": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 8
+   }
+  },
+  {
+   "rule": "win_susp_service_path_modification",
+   "sigma_file": "rules/windows/process_creation/win_susp_service_path_modification.yml",
+   "title": "Suspicious Service Path Modification",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_shell_spawn_from_mssql",
+   "sigma_file": "rules/windows/process_creation/win_susp_shell_spawn_from_mssql.yml",
+   "title": "Suspicious Shells Spawn by SQL Server",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Documented falsepositives."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_squirrel_lolbin",
+   "sigma_file": "rules/windows/process_creation/win_susp_squirrel_lolbin.yml",
+   "title": "Squirrel Lolbin",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_svchost",
+   "sigma_file": "rules/windows/process_creation/win_susp_svchost.yml",
+   "title": "Suspicious Svchost Process",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 3
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 3
+   }
+  },
+  {
+   "rule": "win_susp_svchost_no_cli",
+   "sigma_file": "rules/windows/process_creation/win_susp_svchost_no_cli.yml",
+   "title": "Suspect Svchost Activity",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_sysprep_appdata",
+   "sigma_file": "rules/windows/process_creation/win_susp_sysprep_appdata.yml",
+   "title": "Sysprep on AppData Folder",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_sysvol_access",
+   "sigma_file": "rules/windows/process_creation/win_susp_sysvol_access.yml",
+   "title": "Suspicious SYSVOL Domain Group Policy Access",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_taskmgr_localsystem",
+   "sigma_file": "rules/windows/process_creation/win_susp_taskmgr_localsystem.yml",
+   "title": "Taskmgr as LOCAL_SYSTEM",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Excluded known-legitimate Image 'taskmgr.exe' (4 false positive(s) on the benign corpus). Review: this trusts the process name."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_taskmgr_parent",
+   "sigma_file": "rules/windows/process_creation/win_susp_taskmgr_parent.yml",
+   "title": "Taskmgr as Parent",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_tscon_localsystem",
+   "sigma_file": "rules/windows/process_creation/win_susp_tscon_localsystem.yml",
+   "title": "Suspicious TSCON Start",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_tscon_rdp_redirect",
+   "sigma_file": "rules/windows/process_creation/win_susp_tscon_rdp_redirect.yml",
+   "title": "Suspicious RDP Redirect Using TSCON",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_use_of_csharp_console",
+   "sigma_file": "rules/windows/process_creation/win_susp_use_of_csharp_console.yml",
+   "title": "Suspicious Use of CSharp Interactive Console",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_userinit_child",
+   "sigma_file": "rules/windows/process_creation/win_susp_userinit_child.yml",
+   "title": "Suspicious Userinit Child Process",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 3
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 3
+   }
+  },
+  {
+   "rule": "win_susp_volsnap_disable",
+   "sigma_file": "rules/windows/process_creation/win_susp_volsnap_disable.yml",
+   "title": "Disabled Volume Snapshots",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_whoami",
+   "sigma_file": "rules/windows/process_creation/win_susp_whoami.yml",
+   "title": "Whoami Execution",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_wmi_execution",
+   "sigma_file": "rules/windows/process_creation/win_susp_wmi_execution.yml",
+   "title": "Suspicious WMI Execution",
+   "n_matches": 4,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_wmic_proc_create_rundll32",
+   "sigma_file": "rules/windows/process_creation/win_susp_wmic_proc_create_rundll32.yml",
+   "title": "Suspicious WMI Execution Using Rundll32",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 1
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 1
+   }
+  },
+  {
+   "rule": "win_susp_wmic_security_product_uninstall",
+   "sigma_file": "rules/windows/process_creation/win_susp_wmic_security_product_uninstall.yml",
+   "title": "Wmic Uninstall Security Product",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_susp_wuauclt",
+   "sigma_file": "rules/windows/process_creation/win_susp_wuauclt.yml",
+   "title": "Windows Update Client LOLBIN",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_sysmon_driver_unload",
+   "sigma_file": "rules/windows/process_creation/win_sysmon_driver_unload.yml",
+   "title": "Sysmon Driver Unload",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_system_exe_anomaly",
+   "sigma_file": "rules/windows/process_creation/win_system_exe_anomaly.yml",
+   "title": "System File Execution Location Anomaly",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 24,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 24,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_tap_installer_execution",
+   "sigma_file": "rules/windows/process_creation/win_tap_installer_execution.yml",
+   "title": "Tap Installer Execution",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_task_folder_evasion",
+   "sigma_file": "rules/windows/process_creation/win_task_folder_evasion.yml",
+   "title": "Tasks Folder Evasion",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_termserv_proc_spawn",
+   "sigma_file": "rules/windows/process_creation/win_termserv_proc_spawn.yml",
+   "title": "Terminal Service Process Spawn",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_trust_discovery",
+   "sigma_file": "rules/windows/process_creation/win_trust_discovery.yml",
+   "title": "Domain Trust Discovery",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 6
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 6
+   }
+  },
+  {
+   "rule": "win_uac_cmstp",
+   "sigma_file": "rules/windows/process_creation/win_uac_cmstp.yml",
+   "title": "Bypass UAC via CMSTP",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_uac_fodhelper",
+   "sigma_file": "rules/windows/process_creation/win_uac_fodhelper.yml",
+   "title": "Bypass UAC via Fodhelper.exe",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_uac_wsreset",
+   "sigma_file": "rules/windows/process_creation/win_uac_wsreset.yml",
+   "title": "Bypass UAC via WSReset.exe",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_using_sc_to_change_sevice_image_path_by_non_admin",
+   "sigma_file": "rules/windows/process_creation/win_using_sc_to_change_sevice_image_path_by_non_admin.yml",
+   "title": "Possible Privilege Escalation via Weak Service Permissions",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_vul_java_remote_debugging",
+   "sigma_file": "rules/windows/process_creation/win_vul_java_remote_debugging.yml",
+   "title": "Java Running with Remote Debugging",
+   "n_matches": 1,
+   "n_evasions": 1,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_webshell_detection",
+   "sigma_file": "rules/windows/process_creation/win_webshell_detection.yml",
+   "title": "Webshell Detection With Command Line Keywords",
+   "n_matches": 4,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [
+    "Set status: test."
+   ],
+   "before": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_webshell_recon_detection",
+   "sigma_file": "rules/windows/process_creation/win_webshell_recon_detection.yml",
+   "title": "Webshell Recon Detection Via CommandLine & Processes",
+   "n_matches": 4,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 4,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_webshell_spawn",
+   "sigma_file": "rules/windows/process_creation/win_webshell_spawn.yml",
+   "title": "Shells Spawned by Web Servers",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 8
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 8
+   }
+  },
+  {
+   "rule": "win_whoami_as_system",
+   "sigma_file": "rules/windows/process_creation/win_whoami_as_system.yml",
+   "title": "Run Whoami as SYSTEM",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_win10_sched_task_0day",
+   "sigma_file": "rules/windows/process_creation/win_win10_sched_task_0day.yml",
+   "title": "Windows 10 Scheduled Task SandboxEscaper 0-day",
+   "n_matches": 3,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "unverified",
+   "judge_after": 49.0,
+   "verdict_after": "unverified",
+   "changed": true,
+   "changes": [
+    "Added tactic tag attack.persistence."
+   ],
+   "before": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 3,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_wmi_backdoor_exchange_transport_agent",
+   "sigma_file": "rules/windows/process_creation/win_wmi_backdoor_exchange_transport_agent.yml",
+   "title": "WMI Backdoor Exchange Transport Agent",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_wmi_persistence_script_event_consumer",
+   "sigma_file": "rules/windows/process_creation/win_wmi_persistence_script_event_consumer.yml",
+   "title": "WMI Persistence - Script Event Consumer",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_wmi_spwns_powershell",
+   "sigma_file": "rules/windows/process_creation/win_wmi_spwns_powershell.yml",
+   "title": "WMI Spawning Windows PowerShell",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_wmiprvse_spawning_process",
+   "sigma_file": "rules/windows/process_creation/win_wmiprvse_spawning_process.yml",
+   "title": "Wmiprvse Spawning Process",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_workflow_compiler",
+   "sigma_file": "rules/windows/process_creation/win_workflow_compiler.yml",
+   "title": "Microsoft Workflow Compiler",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_wsreset_uac_bypass",
+   "sigma_file": "rules/windows/process_creation/win_wsreset_uac_bypass.yml",
+   "title": "Wsreset UAC Bypass",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 0
+   }
+  },
+  {
+   "rule": "win_xsl_script_processing",
+   "sigma_file": "rules/windows/process_creation/win_xsl_script_processing.yml",
+   "title": "XSL Script Processing",
+   "n_matches": 0,
+   "n_evasions": 0,
+   "judge_before": 49.0,
+   "verdict_before": "weak",
+   "judge_after": 49.0,
+   "verdict_after": "weak",
+   "changed": true,
+   "changes": [],
+   "before": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 2
+   },
+   "after": {
+    "matches": 0,
+    "evasions": 0,
+    "benign_fp": 0,
+    "cross_fires": 2
+   }
+  }
+ ]
+}

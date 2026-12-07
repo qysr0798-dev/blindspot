@@ -1,0 +1,269 @@
+{
+  "day": 8,
+  "labs": [
+    {
+      "technique": "T1082",
+      "split": "train",
+      "id": 15,
+      "lab": "D8 T1082 System information discovery (train)",
+      "day": 8,
+      "techniques": [
+        "T1082"
+      ],
+      "malicious": 2,
+      "detected": 1,
+      "detection_pct": 50.0,
+      "benign": 22,
+      "false_positives": 2,
+      "fp_by_rule": {
+        "System Information Discovery": 1,
+        "Curl Usage on Linux": 1
+      },
+      "caught_by": [
+        "System Information Discovery"
+      ],
+      "missed": [
+        {
+          "Computer": "core-mme-02",
+          "User": "root",
+          "Image": "/usr/bin/cat",
+          "CommandLine": "cat /proc/version",
+          "ParentImage": "/usr/bin/bash"
+        }
+      ],
+      "solved_at": 1796576905.742072,
+      "first": {
+        "detection_pct": 50.0,
+        "false_positives": 2,
+        "at": 1796576905.742072
+      }
+    },
+    {
+      "technique": "T1082",
+      "split": "test",
+      "id": 16,
+      "lab": "D8 T1082 System information discovery (test)",
+      "day": 8,
+      "techniques": [
+        "T1082"
+      ],
+      "malicious": 2,
+      "detected": 1,
+      "detection_pct": 50.0,
+      "benign": 22,
+      "false_positives": 2,
+      "fp_by_rule": {
+        "System Information Discovery": 1,
+        "Curl Usage on Linux": 1
+      },
+      "caught_by": [
+        "System Information Discovery"
+      ],
+      "missed": [
+        {
+          "Computer": "core-mme-02",
+          "User": "root",
+          "Image": "/usr/bin/cat",
+          "CommandLine": "cat /etc/os-release",
+          "ParentImage": "/usr/bin/bash"
+        }
+      ],
+      "solved_at": 1796576905.7718995,
+      "first": {
+        "detection_pct": 50.0,
+        "false_positives": 2,
+        "at": 1796576905.7718995
+      }
+    },
+    {
+      "technique": "T1110.003",
+      "split": "train",
+      "id": 17,
+      "lab": "D8 T1110.003 Password spraying over SSH (train)",
+      "day": 8,
+      "techniques": [
+        "T1110.003"
+      ],
+      "malicious": 3,
+      "detected": 0,
+      "detection_pct": 0.0,
+      "benign": 22,
+      "false_positives": 2,
+      "fp_by_rule": {
+        "System Information Discovery": 1,
+        "Curl Usage on Linux": 1
+      },
+      "caught_by": [],
+      "missed": [
+        {
+          "Computer": "core-mme-02"
+        },
+        {
+          "Computer": "core-mme-02"
+        },
+        {
+          "Computer": "core-mme-02"
+        }
+      ],
+      "solved_at": 1796576933.434347,
+      "first": {
+        "detection_pct": 0.0,
+        "false_positives": 2,
+        "at": 1796576933.434347
+      }
+    },
+    {
+      "technique": "T1110.003",
+      "split": "test",
+      "id": 18,
+      "lab": "D8 T1110.003 Password spraying over SSH (test)",
+      "day": 8,
+      "techniques": [
+        "T1110.003"
+      ],
+      "malicious": 4,
+      "detected": 0,
+      "detection_pct": 0.0,
+      "benign": 22,
+      "false_positives": 2,
+      "fp_by_rule": {
+        "System Information Discovery": 1,
+        "Curl Usage on Linux": 1
+      },
+      "caught_by": [],
+      "missed": [
+        {
+          "Computer": "core-mme-02"
+        },
+        {
+          "Computer": "core-mme-02"
+        },
+        {
+          "Computer": "core-mme-02"
+        },
+        {
+          "Computer": "core-mme-02"
+        }
+      ],
+      "solved_at": 1796576933.4608426,
+      "first": {
+        "detection_pct": 0.0,
+        "false_positives": 2,
+        "at": 1796576933.4608426
+      }
+    }
+  ],
+  "alerts": 4,
+  "fixes_proposed": [
+    {
+      "rule": "System Information Discovery",
+      "proposed": true,
+      "changes": [
+        "Excluded known-legitimate Image 'uptime' (9 false positive(s) on the benign corpus). Review: this trusts the process name."
+      ],
+      "before": 44.6,
+      "after": 78.5
+    }
+  ],
+  "approved": 1,
+  "blind": [
+    "T1110.003"
+  ],
+  "progress": {
+    "solved": 18,
+    "days": [
+      {
+        "day": 1,
+        "labs": 2,
+        "train_events": 6,
+        "train_first_pct": 50.0,
+        "train_now_pct": 50.0,
+        "test_events": 3,
+        "test_first_pct": 66.7,
+        "test_now_pct": 66.7
+      },
+      {
+        "day": 2,
+        "labs": 2,
+        "train_events": 3,
+        "train_first_pct": 66.7,
+        "train_now_pct": 66.7,
+        "test_events": 3,
+        "test_first_pct": 100.0,
+        "test_now_pct": 100.0
+      },
+      {
+        "day": 3,
+        "labs": 2,
+        "train_events": 3,
+        "train_first_pct": 66.7,
+        "train_now_pct": 100.0,
+        "test_events": 3,
+        "test_first_pct": 33.3,
+        "test_now_pct": 66.7
+      },
+      {
+        "day": 4,
+        "labs": 2,
+        "train_events": 2,
+        "train_first_pct": 50.0,
+        "train_now_pct": 50.0,
+        "test_events": 2,
+        "test_first_pct": 50.0,
+        "test_now_pct": 50.0
+      },
+      {
+        "day": 5,
+        "labs": 2,
+        "train_events": 2,
+        "train_first_pct": 50.0,
+        "train_now_pct": 50.0,
+        "test_events": 2,
+        "test_first_pct": 50.0,
+        "test_now_pct": 50.0
+      },
+      {
+        "day": 6,
+        "labs": 2,
+        "train_events": 2,
+        "train_first_pct": 0.0,
+        "train_now_pct": 0.0,
+        "test_events": 2,
+        "test_first_pct": 0.0,
+        "test_now_pct": 0.0
+      },
+      {
+        "day": 7,
+        "labs": 2,
+        "train_events": 2,
+        "train_first_pct": 0.0,
+        "train_now_pct": 0.0,
+        "test_events": 2,
+        "test_first_pct": 0.0,
+        "test_now_pct": 0.0
+      },
+      {
+        "day": 8,
+        "labs": 4,
+        "train_events": 5,
+        "train_first_pct": 20.0,
+        "train_now_pct": 20.0,
+        "test_events": 6,
+        "test_first_pct": 16.7,
+        "test_now_pct": 16.7
+      }
+    ],
+    "overall": {
+      "train": {
+        "events": 25,
+        "detected": 11,
+        "pct": 44.0
+      },
+      "test": {
+        "events": 23,
+        "detected": 10,
+        "pct": 43.5
+      }
+    }
+  }
+}

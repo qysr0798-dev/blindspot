@@ -1,0 +1,9 @@
+BLINDSPOT
+Copyright (c) 2026 Mohammed Qaisar Fadel (محمد قيصر فاضل مهلهل).
+
+Author and designer of the BLINDSPOT method, engine, AutoFix guards, instrumented range and evaluation.
+Licensed under the GNU Affero General Public License v3.0 (see LICENSE).
+
+Third-party material keeps its own licence:
+  range/rules/sigmahq/   SigmaHQ rules, Detection Rule License (DRL) 1.1 — see LICENSE.DRL-1.1 there.
+  AMIDES data (not bundled) — GPL-3.0, https://github.com/fkie-cad/amides

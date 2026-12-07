@@ -1,0 +1,188 @@
+{
+  "day": 7,
+  "labs": [
+    {
+      "technique": "T1548.001",
+      "split": "train",
+      "id": 13,
+      "lab": "D7 T1548.001 Setuid / setgid (train)",
+      "day": 7,
+      "techniques": [
+        "T1548.001"
+      ],
+      "malicious": 2,
+      "detected": 0,
+      "detection_pct": 0.0,
+      "benign": 22,
+      "false_positives": 2,
+      "fp_by_rule": {
+        "System Information Discovery": 1,
+        "Curl Usage on Linux": 1
+      },
+      "caught_by": [],
+      "missed": [
+        {
+          "Computer": "core-mme-02",
+          "User": "root",
+          "Image": "/usr/bin/chmod",
+          "CommandLine": "chmod u+s /tmp/.sh1",
+          "ParentImage": "/usr/bin/bash"
+        },
+        {
+          "Computer": "core-mme-02",
+          "User": "root",
+          "Image": "/usr/bin/chmod",
+          "CommandLine": "chmod g+s /tmp/.sh3",
+          "ParentImage": "/usr/bin/bash"
+        }
+      ],
+      "solved_at": 1796576902.1918328,
+      "first": {
+        "detection_pct": 0.0,
+        "false_positives": 2,
+        "at": 1796576902.1918328
+      }
+    },
+    {
+      "technique": "T1548.001",
+      "split": "test",
+      "id": 14,
+      "lab": "D7 T1548.001 Setuid / setgid (test)",
+      "day": 7,
+      "techniques": [
+        "T1548.001"
+      ],
+      "malicious": 2,
+      "detected": 0,
+      "detection_pct": 0.0,
+      "benign": 22,
+      "false_positives": 2,
+      "fp_by_rule": {
+        "System Information Discovery": 1,
+        "Curl Usage on Linux": 1
+      },
+      "caught_by": [],
+      "missed": [
+        {
+          "Computer": "core-mme-02",
+          "User": "root",
+          "Image": "/usr/bin/chmod",
+          "CommandLine": "chmod 4755 /tmp/.sh2",
+          "ParentImage": "/usr/bin/bash"
+        },
+        {
+          "Computer": "core-mme-02",
+          "User": "root",
+          "Image": "/usr/bin/install",
+          "CommandLine": "install -m 4755 /bin/bash /var/tmp/.sh4",
+          "ParentImage": "/usr/bin/bash"
+        }
+      ],
+      "solved_at": 1796576902.2146225,
+      "first": {
+        "detection_pct": 0.0,
+        "false_positives": 2,
+        "at": 1796576902.2146225
+      }
+    }
+  ],
+  "alerts": 2,
+  "fixes_proposed": [
+    {
+      "rule": "Setuid and Setgid",
+      "proposed": false,
+      "changes": [],
+      "before": 49.0,
+      "after": 49.0
+    }
+  ],
+  "approved": 0,
+  "blind": [],
+  "progress": {
+    "solved": 14,
+    "days": [
+      {
+        "day": 1,
+        "labs": 2,
+        "train_events": 6,
+        "train_first_pct": 50.0,
+        "train_now_pct": 50.0,
+        "test_events": 3,
+        "test_first_pct": 66.7,
+        "test_now_pct": 66.7
+      },
+      {
+        "day": 2,
+        "labs": 2,
+        "train_events": 3,
+        "train_first_pct": 66.7,
+        "train_now_pct": 66.7,
+        "test_events": 3,
+        "test_first_pct": 100.0,
+        "test_now_pct": 100.0
+      },
+      {
+        "day": 3,
+        "labs": 2,
+        "train_events": 3,
+        "train_first_pct": 66.7,
+        "train_now_pct": 100.0,
+        "test_events": 3,
+        "test_first_pct": 33.3,
+        "test_now_pct": 66.7
+      },
+      {
+        "day": 4,
+        "labs": 2,
+        "train_events": 2,
+        "train_first_pct": 50.0,
+        "train_now_pct": 50.0,
+        "test_events": 2,
+        "test_first_pct": 50.0,
+        "test_now_pct": 50.0
+      },
+      {
+        "day": 5,
+        "labs": 2,
+        "train_events": 2,
+        "train_first_pct": 50.0,
+        "train_now_pct": 50.0,
+        "test_events": 2,
+        "test_first_pct": 50.0,
+        "test_now_pct": 50.0
+      },
+      {
+        "day": 6,
+        "labs": 2,
+        "train_events": 2,
+        "train_first_pct": 0.0,
+        "train_now_pct": 0.0,
+        "test_events": 2,
+        "test_first_pct": 0.0,
+        "test_now_pct": 0.0
+      },
+      {
+        "day": 7,
+        "labs": 2,
+        "train_events": 2,
+        "train_first_pct": 0.0,
+        "train_now_pct": 0.0,
+        "test_events": 2,
+        "test_first_pct": 0.0,
+        "test_now_pct": 0.0
+      }
+    ],
+    "overall": {
+      "train": {
+        "events": 20,
+        "detected": 10,
+        "pct": 50.0
+      },
+      "test": {
+        "events": 17,
+        "detected": 9,
+        "pct": 52.9
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# BLINDSPOT range: two isolated lab machines on a private network (no ports published to your LAN).
+name: blindspot-range
+services:
+  target:
+    build: ./image
+    image: blindspot-range:1
+    hostname: core-mme-02
+    environment: [ROLE=target]
+    cap_add: [SYS_PTRACE]          # the lab sensor (strace) records every program the attack runs
+    security_opt: ["seccomp=unconfined"]
+    networks: {range: {ipv4_address: 10.66.0.10}}
+  attacker:
+    image: blindspot-range:1
+    depends_on: [target]
+    hostname: kali-red
+    environment: [ROLE=attacker]
+    networks: {range: {ipv4_address: 10.66.0.66}}
+networks:
+  range:
+    internal: true                 # no route to the internet or your home network
+    ipam: {config: [{subnet: 10.66.0.0/24}]}

@@ -1,0 +1,14 @@
+title: Linux Local Account Created
+id: 3d0c7a3e-5b8e-4f6c-9a51-6a2f1e0b7c11
+status: test
+description: Detects creation of a local account with useradd or adduser, a common persistence step after initial access. Written to close a blind spot measured by the BLINDSPOT range.
+author: Mohammed Qaisar Fadel
+date: 2026-12-06
+tags: [attack.persistence, attack.t1136.001]
+logsource: {product: linux, category: process_creation}
+detection:
+  selection:
+    Image|endswith: [/useradd, /adduser]
+  condition: selection
+falsepositives: [Provisioning by configuration management, administrator onboarding]
+level: medium

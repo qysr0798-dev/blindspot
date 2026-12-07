@@ -1,0 +1,58 @@
+<!doctype html><meta charset=utf-8><title>BLINDSPOT range report</title>
+<style>body{font:15px/1.5 system-ui;margin:32px;max-width:1000px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ccc;padding:6px 8px;text-align:left}th{background:#eef}</style>
+<h1>BLINDSPOT range report</h1><p>2026-12-06 20:09 · host core-mme-02</p>
+<p><b>Train</b> 56.0% · <b>Hidden test</b> 62.1%</p>
+<h2>Labs (first solve → now)</h2><table><tr><th>Day</th><th>Lab</th><th>Split</th><th>First %</th><th>Now %</th><th>FP</th></tr>
+<tr><td>1</td><td>D1 T1059.004 Unix shell: reverse shell (test)</td><td>test</td><td>66.7</td><td>66.7</td><td>1</td></tr>
+<tr><td>1</td><td>D1 T1059.004 Unix shell: reverse shell (train)</td><td>train</td><td>50.0</td><td>50.0</td><td>1</td></tr>
+<tr><td>2</td><td>D2 T1140 Decode payload and execute (test)</td><td>test</td><td>100.0</td><td>100.0</td><td>1</td></tr>
+<tr><td>2</td><td>D2 T1140 Decode payload and execute (train)</td><td>train</td><td>66.7</td><td>66.7</td><td>1</td></tr>
+<tr><td>3</td><td>D3 T1105 Ingress tool transfer (test)</td><td>test</td><td>33.3</td><td>66.7</td><td>1</td></tr>
+<tr><td>3</td><td>D3 T1105 Ingress tool transfer (train)</td><td>train</td><td>66.7</td><td>100.0</td><td>1</td></tr>
+<tr><td>4</td><td>D4 T1053.003 Scheduled task: cron (test)</td><td>test</td><td>50.0</td><td>50.0</td><td>1</td></tr>
+<tr><td>4</td><td>D4 T1053.003 Scheduled task: cron (train)</td><td>train</td><td>50.0</td><td>50.0</td><td>1</td></tr>
+<tr><td>5</td><td>D5 T1070.003 Clear command history (test)</td><td>test</td><td>50.0</td><td>100.0</td><td>1</td></tr>
+<tr><td>5</td><td>D5 T1070.003 Clear command history (train)</td><td>train</td><td>50.0</td><td>100.0</td><td>1</td></tr>
+<tr><td>6</td><td>D6 T1136.001 Create local account (test)</td><td>test</td><td>0.0</td><td>100.0</td><td>1</td></tr>
+<tr><td>6</td><td>D6 T1136.001 Create local account (train)</td><td>train</td><td>0.0</td><td>100.0</td><td>1</td></tr>
+<tr><td>7</td><td>D7 T1548.001 Setuid / setgid (test)</td><td>test</td><td>0.0</td><td>0.0</td><td>1</td></tr>
+<tr><td>7</td><td>D7 T1548.001 Setuid / setgid (train)</td><td>train</td><td>0.0</td><td>0.0</td><td>1</td></tr>
+<tr><td>8</td><td>D8 T1082 System information discovery (test)</td><td>test</td><td>50.0</td><td>50.0</td><td>1</td></tr>
+<tr><td>8</td><td>D8 T1110.003 Password spraying over SSH (test)</td><td>test</td><td>0.0</td><td>0.0</td><td>1</td></tr>
+<tr><td>8</td><td>D8 T1082 System information discovery (train)</td><td>train</td><td>50.0</td><td>50.0</td><td>1</td></tr>
+<tr><td>8</td><td>D8 T1110.003 Password spraying over SSH (train)</td><td>train</td><td>0.0</td><td>0.0</td><td>1</td></tr>
+<tr><td>9</td><td>D9 Intrusion chain on core-mme-02</td><td>test</td><td>83.3</td><td>83.3</td><td>1</td></tr>
+</table><h2>Rules</h2><table><tr><th>Rule</th><th>Verdict</th><th>Score</th><th>Version</th></tr>
+<tr><td>Bash Interactive Shell</td><td>weak</td><td>49.0</td><td>1</td></tr>
+<tr><td>Certutil Download</td><td>weak</td><td>64.8</td><td>1</td></tr>
+<tr><td>Curl Usage on Linux</td><td>weak</td><td>87.8</td><td>2</td></tr>
+<tr><td>Decode Base64 Encoded Text</td><td>weak</td><td>49.0</td><td>1</td></tr>
+<tr><td>Domain Account Discovery</td><td>weak</td><td>58.5</td><td>1</td></tr>
+<tr><td>Download File To Potentially Suspicious Directory Via Wget</td><td>weak</td><td>49.0</td><td>2</td></tr>
+<tr><td>Encoded PowerShell Command</td><td>weak</td><td>71.5</td><td>1</td></tr>
+<tr><td>Event Log Cleared with Wevtutil</td><td>weak</td><td>79.8</td><td>1</td></tr>
+<tr><td>History File Deletion</td><td>weak</td><td>49.0</td><td>1</td></tr>
+<tr><td>Inline Python Execution - Spawn Shell Via OS System Library</td><td>weak</td><td>49.0</td><td>1</td></tr>
+<tr><td>LSASS Dump with ProcDump</td><td>weak</td><td>72.2</td><td>1</td></tr>
+<tr><td>Linux Base64 Encoded Pipe to Shell</td><td>weak</td><td>49.0</td><td>1</td></tr>
+<tr><td>Linux Local Account Created</td><td>acceptable</td><td>100.0</td><td>1</td></tr>
+<tr><td>Linux Reverse Shell</td><td>strong</td><td>91.7</td><td>2</td></tr>
+<tr><td>Linux Shell History Tampering</td><td>weak</td><td>93.8</td><td>1</td></tr>
+<tr><td>Linux Shell Pipe to Shell</td><td>weak</td><td>49.0</td><td>1</td></tr>
+<tr><td>Local Account Created</td><td>weak</td><td>61.6</td><td>1</td></tr>
+<tr><td>Microsoft Defender Real-Time Protection Disabled</td><td>weak</td><td>83.3</td><td>1</td></tr>
+<tr><td>Named Pipe Created Via Mkfifo</td><td>weak</td><td>49.0</td><td>1</td></tr>
+<tr><td>Potential Netcat Reverse Shell Execution</td><td>weak</td><td>49.0</td><td>1</td></tr>
+<tr><td>Potential Perl Reverse Shell Execution</td><td>weak</td><td>49.0</td><td>1</td></tr>
+<tr><td>Potentially Suspicious Named Pipe Created Via Mkfifo</td><td>weak</td><td>49.0</td><td>1</td></tr>
+<tr><td>Python One-Liners with Base64 Decoding - Linux</td><td>weak</td><td>49.0</td><td>1</td></tr>
+<tr><td>Python Reverse Shell Execution Via PTY And Socket Modules</td><td>weak</td><td>49.0</td><td>1</td></tr>
+<tr><td>Run Key Persistence to User Profile</td><td>weak</td><td>50.2</td><td>1</td></tr>
+<tr><td>Rundll32 Script Execution</td><td>weak</td><td>72.2</td><td>1</td></tr>
+<tr><td>Scheduled Cron Task/Job - Linux</td><td>weak</td><td>49.0</td><td>1</td></tr>
+<tr><td>Scheduled Task Created</td><td>weak</td><td>66.9</td><td>1</td></tr>
+<tr><td>Setuid and Setgid</td><td>weak</td><td>49.0</td><td>1</td></tr>
+<tr><td>Suspicious Download and Execute Pattern via Curl/Wget</td><td>unverified</td><td>49.0</td><td>1</td></tr>
+<tr><td>System Information Discovery</td><td>weak</td><td>78.5</td><td>2</td></tr>
+</table>
+<h2>Blind spots found</h2><p>T1070.003, T1110.003, T1136.001</p>

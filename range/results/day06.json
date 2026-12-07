@@ -1,0 +1,172 @@
+{
+  "day": 6,
+  "labs": [
+    {
+      "technique": "T1136.001",
+      "split": "train",
+      "id": 11,
+      "lab": "D6 T1136.001 Create local account (train)",
+      "day": 6,
+      "techniques": [
+        "T1136.001"
+      ],
+      "malicious": 2,
+      "detected": 0,
+      "detection_pct": 0.0,
+      "benign": 22,
+      "false_positives": 2,
+      "fp_by_rule": {
+        "System Information Discovery": 1,
+        "Curl Usage on Linux": 1
+      },
+      "caught_by": [],
+      "missed": [
+        {
+          "Computer": "core-mme-02",
+          "User": "root",
+          "Image": "/usr/sbin/useradd",
+          "CommandLine": "useradd -M svc_upd",
+          "ParentImage": "/usr/bin/bash"
+        },
+        {
+          "Computer": "core-mme-02",
+          "User": "root",
+          "Image": "/usr/sbin/useradd",
+          "CommandLine": "useradd -o -u 0 -M toor",
+          "ParentImage": "/usr/bin/bash"
+        }
+      ],
+      "solved_at": 1796576897.9820445,
+      "first": {
+        "detection_pct": 0.0,
+        "false_positives": 2,
+        "at": 1796576897.9820445
+      }
+    },
+    {
+      "technique": "T1136.001",
+      "split": "test",
+      "id": 12,
+      "lab": "D6 T1136.001 Create local account (test)",
+      "day": 6,
+      "techniques": [
+        "T1136.001"
+      ],
+      "malicious": 2,
+      "detected": 0,
+      "detection_pct": 0.0,
+      "benign": 22,
+      "false_positives": 2,
+      "fp_by_rule": {
+        "System Information Discovery": 1,
+        "Curl Usage on Linux": 1
+      },
+      "caught_by": [],
+      "missed": [
+        {
+          "Computer": "core-mme-02",
+          "User": "root",
+          "Image": "/usr/sbin/adduser",
+          "CommandLine": "adduser --disabled-password --gecos  --no-create-home svc_upd2",
+          "ParentImage": "/usr/bin/bash"
+        },
+        {
+          "Computer": "core-mme-02",
+          "User": "root",
+          "Image": "/usr/sbin/useradd",
+          "CommandLine": "/usr/sbin/useradd -M -s /bin/bash backup2",
+          "ParentImage": "/usr/bin/bash"
+        }
+      ],
+      "solved_at": 1796576898.0062225,
+      "first": {
+        "detection_pct": 0.0,
+        "false_positives": 2,
+        "at": 1796576898.0062225
+      }
+    }
+  ],
+  "alerts": 2,
+  "fixes_proposed": [],
+  "approved": 0,
+  "blind": [
+    "T1136.001"
+  ],
+  "progress": {
+    "solved": 12,
+    "days": [
+      {
+        "day": 1,
+        "labs": 2,
+        "train_events": 6,
+        "train_first_pct": 50.0,
+        "train_now_pct": 50.0,
+        "test_events": 3,
+        "test_first_pct": 66.7,
+        "test_now_pct": 66.7
+      },
+      {
+        "day": 2,
+        "labs": 2,
+        "train_events": 3,
+        "train_first_pct": 66.7,
+        "train_now_pct": 66.7,
+        "test_events": 3,
+        "test_first_pct": 100.0,
+        "test_now_pct": 100.0
+      },
+      {
+        "day": 3,
+        "labs": 2,
+        "train_events": 3,
+        "train_first_pct": 66.7,
+        "train_now_pct": 100.0,
+        "test_events": 3,
+        "test_first_pct": 33.3,
+        "test_now_pct": 66.7
+      },
+      {
+        "day": 4,
+        "labs": 2,
+        "train_events": 2,
+        "train_first_pct": 50.0,
+        "train_now_pct": 50.0,
+        "test_events": 2,
+        "test_first_pct": 50.0,
+        "test_now_pct": 50.0
+      },
+      {
+        "day": 5,
+        "labs": 2,
+        "train_events": 2,
+        "train_first_pct": 50.0,
+        "train_now_pct": 50.0,
+        "test_events": 2,
+        "test_first_pct": 50.0,
+        "test_now_pct": 50.0
+      },
+      {
+        "day": 6,
+        "labs": 2,
+        "train_events": 2,
+        "train_first_pct": 0.0,
+        "train_now_pct": 0.0,
+        "test_events": 2,
+        "test_first_pct": 0.0,
+        "test_now_pct": 0.0
+      }
+    ],
+    "overall": {
+      "train": {
+        "events": 18,
+        "detected": 10,
+        "pct": 55.6
+      },
+      "test": {
+        "events": 15,
+        "detected": 9,
+        "pct": 60.0
+      }
+    }
+  }
+}

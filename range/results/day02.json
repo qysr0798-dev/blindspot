@@ -1,0 +1,128 @@
+{
+  "day": 2,
+  "labs": [
+    {
+      "technique": "T1140",
+      "split": "train",
+      "id": 3,
+      "lab": "D2 T1140 Decode payload and execute (train)",
+      "day": 2,
+      "techniques": [
+        "T1140"
+      ],
+      "malicious": 3,
+      "detected": 2,
+      "detection_pct": 66.7,
+      "benign": 22,
+      "false_positives": 2,
+      "fp_by_rule": {
+        "System Information Discovery": 1,
+        "Curl Usage on Linux": 1
+      },
+      "caught_by": [
+        "Decode Base64 Encoded Text",
+        "Python One-Liners with Base64 Decoding - Linux"
+      ],
+      "missed": [
+        {
+          "Computer": "core-mme-02",
+          "User": "root",
+          "Image": "/usr/bin/openssl",
+          "CommandLine": "openssl base64 -d",
+          "ParentImage": "/usr/bin/bash"
+        }
+      ],
+      "solved_at": 1796576879.6800947,
+      "first": {
+        "detection_pct": 66.7,
+        "false_positives": 2,
+        "at": 1796576879.6800947
+      }
+    },
+    {
+      "technique": "T1140",
+      "split": "test",
+      "id": 4,
+      "lab": "D2 T1140 Decode payload and execute (test)",
+      "day": 2,
+      "techniques": [
+        "T1140"
+      ],
+      "malicious": 3,
+      "detected": 3,
+      "detection_pct": 100.0,
+      "benign": 22,
+      "false_positives": 2,
+      "fp_by_rule": {
+        "System Information Discovery": 1,
+        "Curl Usage on Linux": 1
+      },
+      "caught_by": [
+        "Decode Base64 Encoded Text"
+      ],
+      "missed": [],
+      "solved_at": 1796576879.7117991,
+      "first": {
+        "detection_pct": 100.0,
+        "false_positives": 2,
+        "at": 1796576879.7117991
+      }
+    }
+  ],
+  "alerts": 6,
+  "fixes_proposed": [
+    {
+      "rule": "Linux Base64 Encoded Pipe to Shell",
+      "proposed": false,
+      "changes": [],
+      "before": 49.0,
+      "after": 49.0
+    },
+    {
+      "rule": "Linux Shell Pipe to Shell",
+      "proposed": false,
+      "changes": [],
+      "before": 49.0,
+      "after": 49.0
+    }
+  ],
+  "approved": 0,
+  "blind": [],
+  "progress": {
+    "solved": 4,
+    "days": [
+      {
+        "day": 1,
+        "labs": 2,
+        "train_events": 6,
+        "train_first_pct": 50.0,
+        "train_now_pct": 50.0,
+        "test_events": 3,
+        "test_first_pct": 66.7,
+        "test_now_pct": 66.7
+      },
+      {
+        "day": 2,
+        "labs": 2,
+        "train_events": 3,
+        "train_first_pct": 66.7,
+        "train_now_pct": 66.7,
+        "test_events": 3,
+        "test_first_pct": 100.0,
+        "test_now_pct": 100.0
+      }
+    ],
+    "overall": {
+      "train": {
+        "events": 9,
+        "detected": 5,
+        "pct": 55.6
+      },
+      "test": {
+        "events": 6,
+        "detected": 5,
+        "pct": 83.3
+      }
+    }
+  }
+}

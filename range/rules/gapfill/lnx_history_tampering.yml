@@ -1,0 +1,16 @@
+title: Linux Shell History Tampering
+id: 8b7e1f52-2c4d-4e0a-b1f3-0c6d9e2a4f77
+status: test
+description: Detects deletion, truncation, shredding or redirection of shell history files, used to hide attacker commands. Written to close a blind spot measured by the BLINDSPOT range.
+author: Mohammed Qaisar Fadel
+date: 2026-12-06
+tags: [attack.defense_evasion, attack.t1070.003]
+logsource: {product: linux, category: process_creation}
+detection:
+  selection_tool:
+    Image|endswith: [/rm, /shred, /ln, /truncate, /unlink, /cp, /mv]
+  selection_file:
+    CommandLine|contains: [_history, .histfile]
+  condition: all of selection_*
+falsepositives: [Users clearing their own history deliberately]
+level: high
