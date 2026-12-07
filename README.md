@@ -1,5 +1,9 @@
 # BLINDSPOT Autonomous Core — v1.5
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24945421.svg)](https://doi.org/10.5281/zenodo.24945421)
+
+**Paper:** Muhammed Qaisar Fadel, *BLINDSPOT: Evidence-Gated Repair of Sigma Detection Rules with Hidden-Test Validation in an Instrumented Range*, preprint, 2026. doi:[10.5281/zenodo.24945421](https://doi.org/10.5281/zenodo.24945421)
+
 منصة لضمان جودة قواعد الكشف (Detection Assurance) وأتمتة عمل SOC Tier-1، مع إنسان (T2) يوافق على كل إجراء.
 Detection-rule assurance + an autonomous SOC Tier-1, with a human (Tier-2) approving every action.
 
